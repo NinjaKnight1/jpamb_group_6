@@ -11,9 +11,9 @@ from concrete import step
 from symbolic import SymArray, symbolic_step, SymState
 
 MAX_SYMBOLIC_ARRAY_LENGTH = 10
-MIN_SYMBOLIC_INT_INPUT = -(1 << 31)
+MIN_SYMBOLIC_INT_INPUT = -(1 << 31) + 1
 MAX_SYMBOLIC_INT_INPUT = (1 << 31) - 1
-MAX_PATHS = 20
+MAX_PATHS = 10
 MAX_STEPS = 3000
 
 ConcreteInput = int | tuple[int, ...]
