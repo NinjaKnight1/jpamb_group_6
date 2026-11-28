@@ -462,15 +462,85 @@ class Corpus:
     def _seed(self) -> bytes:
         return bytes(self._buffer_size())
 
-    def next(self) -> jpamb.case.Input:
-        """Mutate a retained seed and decode it into a valid input."""
+    def next(self) -> list[jpamb.case.Input]:
+        """Generate independently mutated inputs from one retained seed."""
         source = self.rand.choice(self.interesting) if self.interesting else self._seed()
+        if not source:
+            return [self.byte_fuzz(source)]
+
+        candidates = []
+
         mutation = bytearray(source)
-        if not mutation:
-            return self.byte_fuzz(bytes(mutation))
-        changes = max(1, self.rand.randint(1, min(4, len(mutation))))
+        changes = self.rand.randint(1, min(4, len(mutation)))
         for _ in range(changes):
             mutation[self.rand.randrange(len(mutation))] = self.rand.randrange(256)
+        candidates.append(self.byte_fuzz(bytes(mutation)))
+
+        mutation = bytearray(source)
+        bit_count = self.rand.randint(1, min(8, len(mutation) * 8))
+        for bit in self.rand.sample(range(len(mutation) * 8), bit_count):
+            byte_index, bit_index = divmod(bit, 8)
+            mutation[byte_index] ^= 1 << bit_index
+        candidates.append(self.byte_fuzz(bytes(mutation)))
+
+        for append in (False, True):
+            candidate = self._mutate_sequence(source, append=append)
+            if candidate is not None:
+                candidates.append(candidate)
+
+        return candidates
+
+    def _mutate_sequence(
+        self, source: bytes, *, append: bool
+    ) -> jpamb.case.Input | None:
+        """Append or remove one element from a sequence in the encoded buffer."""
+        sequences = []
+        offset = 0
+        for type in self.parameters:
+            is_string = (
+                isinstance(type, jvm.Object)
+                and type.name == jvm.ClassName("java.lang.String")
+            )
+            if isinstance(type, jvm.Array) or is_string:
+                length = source[offset] % (self.MAX_SEQUENCE_LENGTH + 1)
+                if (append and length < self.MAX_SEQUENCE_LENGTH) or (
+                    not append and length > 2
+                ):
+                    sequences.append((offset, length, type, is_string))
+            offset += self._size(type)
+
+        if not sequences:
+            return None
+
+        length_offset, length, type, is_string = self.rand.choice(sequences)
+        data_offset = length_offset + 1
+        mutation = bytearray(source)
+        if append:
+            element_offset = data_offset + length * 4
+            mutation[element_offset:element_offset + 4] = bytes(4)
+            if is_string:
+                mutation[element_offset] = self.rand.randrange(256)
+            else:
+                value = (
+                    self.rand.randrange(0x10000)
+                    if isinstance(type, jvm.Array)
+                    and isinstance(type.contains, jvm.Char)
+                    else self.rand.randint(-(1 << 31), (1 << 31) - 1)
+                )
+                mutation[element_offset:element_offset + 4] = value.to_bytes(
+                    4, "big", signed=True
+                )
+            mutation[length_offset] = length + 1
+        else:
+            element_index = self.rand.randrange(length)
+            for index in range(element_index, length - 1):
+                current = data_offset + index * 4
+                following = current + 4
+                mutation[current:current + 4] = source[following:following + 4]
+            last_element = data_offset + (length - 1) * 4
+            mutation[last_element:last_element + 4] = bytes(4)
+            mutation[length_offset] = length - 1
+
         return self.byte_fuzz(bytes(mutation))
 
     def add(self, input: jpamb.case.Input, coverage: set[jvmc.PC]) -> bool:
@@ -556,11 +626,15 @@ def analyse():
     corpus.add(input, coverage)
     behaviors.add(behavior)
 
-    for _ in range(MAX_INPUTS - 1):
-        input = corpus.next()
-        coverage, behavior = execute(bc, methodid, input, MAX_STEPS)
-        corpus.add(input, coverage)
-        behaviors.add(behavior)
+    inputs_run = 1
+    while inputs_run < MAX_INPUTS:
+        for input in corpus.next():
+            if inputs_run >= MAX_INPUTS:
+                break
+            coverage, behavior = execute(bc, methodid, input, MAX_STEPS)
+            corpus.add(input, coverage)
+            behaviors.add(behavior)
+            inputs_run += 1
 
     for query in jpamb.QUERIES:
         if query in behaviors:
@@ -593,12 +667,3 @@ def analyse():
                 print(f"{query};no-out-of-bounds")
             else:
                 print(f"{query};found")
-
-## TODO:
-## add/remove bytes from prameters
-## change how bytes are changed
-## when are interesting bytes added to the list
-## what should happen if there are no more interesting bytes
-## 
-## add more tests
-
