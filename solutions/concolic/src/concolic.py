@@ -10,21 +10,18 @@ import z3
 from concrete import step
 from symbolic import SymArray, symbolic_step, SymState
 
-
-MAX_SYMBOLIC_ARRAY_LENGTH = 6
+MAX_SYMBOLIC_ARRAY_LENGTH = 10
 MIN_SYMBOLIC_INT_INPUT = -(1 << 31)
 MAX_SYMBOLIC_INT_INPUT = (1 << 31) - 1
 MAX_PATHS = 20
-MAX_STEPS = 5000
+MAX_STEPS = 3000
 
 ConcreteInput = int | tuple[int, ...]
-
 
 @dataclass(frozen=True)
 class SymbolicArrayInput:
     length: z3.ArithRef
     elements: tuple[z3.ArithRef, ...]
-
 
 SymbolicInput = z3.ArithRef | SymbolicArrayInput
 
@@ -205,23 +202,11 @@ def solver_model(
         isinstance(symbolic_input, SymbolicArrayInput)
         for symbolic_input in symbolic_inputs
     )
-    if has_array_input:
-        solver = z3.Solver()
-    else:
-        solver = z3.Optimize()
+    solver = z3.Solver()
     solver.add(*constraints)
-    if not has_array_input:
-        objectives = [
-            z3.If(
-                symbolic_input >= 0,
-                symbolic_input,
-                -symbolic_input,
-            )
-            for symbolic_input in symbolic_inputs
-        ]
-        if objectives:
-            solver.minimize(z3.Sum(objectives))
+
     result = solver.check()
+
     if result == z3.unsat:
         return None
     model = solver.model()
