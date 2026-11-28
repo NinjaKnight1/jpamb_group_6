@@ -1,324 +1,29 @@
 import random
 import sys
-
-import jpamb.case
+from dataclasses import dataclass
 
 import jpamb
 import jvm
 import jvm.state as jvmc
 import z3
 
-def binary(op, v1: int, v2: int) -> int | str:
-    match op:
-        case jvm.BinaryOpr.Div:
-            try:
-                return v1 // v2
-            except ZeroDivisionError:
-                return "divide by zero"
-        case jvm.BinaryOpr.Add:
-            return v1 + v2
-        case jvm.BinaryOpr.Sub:
-            return v1 - v2
-        case jvm.BinaryOpr.Mul:
-            return v1 * v2
-        case jvm.BinaryOpr.Rem:
-            return v1 % v2
-        case a:
-            raise NotImplementedError(f"Unhandled binary {op!r}")
+from concrete import step
+from symbolic import SymArray, symbolic_step, SymState
 
+MAX_SYMBOLIC_ARRAY_LENGTH = 10
+MIN_SYMBOLIC_INT_INPUT = -(1 << 31) + 1
+MAX_SYMBOLIC_INT_INPUT = (1 << 31) - 1
+MAX_PATHS = 10
+MAX_STEPS = 3000
 
-def compare(op, v1: int, v2: int) -> bool:
-    match op:
-        case jvm.CmpOpr.Eq:
-            return v1 == v2
-        case jvm.CmpOpr.Gt:
-            return v1 > v2
-        case jvm.CmpOpr.Ne:
-            return v1 != v2
-        case jvm.CmpOpr.Ge:
-            return v1 >= v2
-        case jvm.CmpOpr.Lt:
-            return v1 < v2
-        case jvm.CmpOpr.Le:
-            return v1 <= v2
-        case _:
-            raise NotImplementedError(f"Unhandled comparation {op!r}")
+ConcreteInput = int | tuple[int, ...]
 
+@dataclass(frozen=True)
+class SymbolicArrayInput:
+    length: z3.ArithRef
+    elements: tuple[z3.ArithRef, ...]
 
-def step(bc: jpamb.Bytecode, state: jvmc.State) -> tuple[jvmc.PC, jvmc.State | str]:
-    assert isinstance(state, jvmc.State), f"expected state but got {state}"
-    frame = state.frames.peek()
-    pc = frame.pc
-    opr = bc[pc]
-    output = state
-    print(f"Stepping {pc}:\n > {opr}", file=sys.stderr)
-    match opr:
-        case jvm.Push(type=t, value=v):
-            if t is jvm.Int():
-                assert isinstance(v, int), f"expected int, but got {v}"
-                frame.stack.push(jvmc.StackInt(v))
-            elif t is jvm.Reference():
-                assert isinstance(v, int), f"expected int, but got {v}"
-                frame.stack.push(jvmc.StackReference(v))
-            elif isinstance(t, jvm.Object):
-                if t.name == jvm.ClassName("java.lang.String"):
-                    assert isinstance(v, str), f"expected str, but got {v}"
-                    # Push the string to the heap and a reference to it on the stack
-                    ref = state.heap.new(jvmc.HeapString(v))
-                    frame.stack.push(ref)
-                else:
-                    raise NotImplementedError(f"Unhandled object type {t}")
-            else:
-                raise NotImplementedError(f"Error {t}, {v}")
-            frame.pc += 1
-
-        case jvm.Binary(type=jvm.Int(), operant=op):
-            v2, v1 = frame.stack.pop(), frame.stack.pop()
-            assert isinstance(v1, jvmc.StackInt), f"expected int, but got {v1}"
-            assert isinstance(v2, jvmc.StackInt), f"expected int, but got {v2}"
-
-            value = binary(op, v1.value, v2.value)
-
-            if isinstance(value, str):
-                output = value
-            else:
-                frame.stack.push(jvmc.StackInt(value))
-                frame.pc += 1
-
-        # From the Lecture Notes:
-        # https://courses.compute.dtu.dk/02242/topics/semantics.html
-        # What are the Semantics of the JVM? (4)
-        case jvm.Return(type=jvm.Int()):
-            v1 = frame.stack.pop()
-            state.frames.pop()
-            if state.frames:
-                frame = state.frames.peek()
-                frame.stack.push(v1)
-                frame.pc += 1
-            else:
-                output = "ok"
-
-        case jvm.Return(type=None):
-            state.frames.pop()
-            if state.frames:
-                frame = state.frames.peek()
-                frame.pc += 1
-            else:
-                output = "ok"
-
-        case jvm.Return(type=jvm.Reference()):
-            v1 = frame.stack.pop()
-            state.frames.pop()
-            if state.frames:
-                frame = state.frames.peek()
-                frame.stack.push(v1)
-                frame.pc += 1
-            else:
-                output = "ok"
-
-        case jvm.Get(static=True, field=field):
-            # Hack - Only handle the assertion case
-            assert field.extension.name == "$assertionsDisabled"
-
-            # Hack - Assuming assertions are never disabled
-            frame.stack.push(jvmc.StackInt(0))
-            frame.pc += 1
-
-        case jvm.New(classname=jvm.ClassName("java.lang.AssertionError")):
-            # Hack -- if we create an assertion error, we probably also throw it.
-            output = "assertion error"
-
-        # MY IMPLEMETED INSTRUCTIONS
-        case jvm.Dup(words=words):
-            # TODO: There is a `words` parameter. Not sure if we need to handle words > 1 differently
-            if words != 1:
-                raise NotImplementedError("Dup with words > 1 not implemented")
-
-            value = frame.stack.pop()
-            frame.stack.push(value)
-            frame.stack.push(value)
-            frame.pc += 1
-
-        case jvm.Ifz(condition=op, target=target):  # From Activity 7 hint
-            value = frame.stack.pop()
-            # TODO: The specification also states that Ifz can be used for null checks
-            assert isinstance(value, jvmc.StackInt), f"expected int, but got {value}"
-
-            if compare(op, value.value, 0):
-                frame.pc %= target  # Modulo used to return a new PC with the same methodId but new offset
-            else:
-                frame.pc += 1
-
-        case jvm.If(condition=op, target=target):
-            v2, v1 = frame.stack.pop(), frame.stack.pop()
-            assert isinstance(v1, jvmc.StackInt), f"expected int, but got {v1}"
-            assert isinstance(v2, jvmc.StackInt), f"expected int, but got {v2}"
-
-            if compare(op, v1.value, v2.value):
-                frame.pc %= target  # Modulo used to return a new PC with the same methodId but new offset
-            else:
-                frame.pc += 1
-
-        case jvm.Load(type=jvm.Int(), index=i):
-            v = frame.locals[i]
-            assert isinstance(v, jvmc.StackInt), f"expected int, but got {v}"
-            frame.stack.push(v)
-            frame.pc += 1
-
-        case jvm.Load(type=jvm.Reference(), index=i):
-            v = frame.locals[i]
-            assert isinstance(v, jvmc.StackReference), (
-                f"expected StackReference, but got {v}"
-            )
-            frame.stack.push(v)
-            frame.pc += 1
-
-        case jvm.Store(type=type, index=i):
-            v = frame.stack.pop()
-            if isinstance(type, jvm.Int):
-                assert isinstance(v, jvmc.StackInt), f"expected int, but got {v}"
-            # TODO: Should we do more type assertions?
-            frame.locals[i] = v
-            frame.pc += 1
-
-        case jvm.Incr(index=i, amount=amount):
-            v = frame.locals[i]
-            assert isinstance(v, jvmc.StackInt), f"expected int, but got {v}"
-            frame.locals[i] = jvmc.StackInt(v.value + amount)
-            frame.pc += 1
-
-        case jvm.Goto(target=target):
-            frame.pc %= target  # Modulo used to return a new PC with the same methodId but new offset
-
-        case jvm.Cast(from_=jvm.Int(), to_=jvm.Short()):
-            v = frame.stack.pop()
-            assert isinstance(v, jvmc.StackInt), f"expected int, but got {v}"
-            frame.stack.push(
-                jvmc.StackInt(v.value & 0xFFFF)
-            )  # TODO: Is this the correct way to truncate
-            frame.pc += 1
-
-        case jvm.NewArray(type=type, dim=1):
-            count = frame.stack.pop()
-            assert isinstance(count, jvmc.StackInt), f"expected int, but got {count}"
-            array = jvmc.HeapArray(
-                type, [0] * count.value
-            )  # TODO: How do we handle i.e. floats?
-            ref = state.heap.new(array)
-            frame.stack.push(ref)
-            frame.pc += 1
-
-        case jvm.ArrayStore(type=jvm.Int()):  # TODO: For other than int?
-            v, index, arrayref = frame.stack.pop(), frame.stack.pop(), frame.stack.pop()
-            assert isinstance(v, jvmc.StackInt), f"expected int, but got {v}"
-            assert isinstance(index, jvmc.StackInt), f"expected int, but got {index}"
-            assert isinstance(arrayref, jvmc.StackReference), (
-                f"expected arrayref to be StackReference, but got {arrayref}"
-            )
-            # Check for null-reference
-            if arrayref.value == 0:
-                output = "null pointer"
-            else:
-                array = state.heap.memory[arrayref.value - 1]
-                assert isinstance(array, jvmc.HeapArray), (
-                    f"expected HeapArray, but got {array}"
-                )
-                # Check for out of bounds
-                if not (0 <= index.value and index.value < len(array.values)):
-                    output = "out of bounds"
-                else:
-                    array.values[index.value] = v.value
-                    frame.pc += 1
-
-        case jvm.ArrayLength():
-            arrayref = frame.stack.pop()
-            assert isinstance(arrayref, jvmc.StackReference), (
-                f"expected arrayref to be StackReference, but got {arrayref}"
-            )
-            if arrayref.value == 0:
-                output = "null pointer"
-            else:
-                array = state.heap.memory[arrayref.value - 1]
-                assert isinstance(array, jvmc.HeapArray), (
-                    f"expected HeapArray, but got {array}"
-                )
-                length = len(array.values)
-                frame.stack.push(jvmc.StackInt(length))
-                frame.pc += 1
-
-        case jvm.ArrayLoad(type=jvm.Int()) | jvm.ArrayLoad(type=jvm.Char()):
-            index, arrayref = frame.stack.pop(), frame.stack.pop()
-            assert isinstance(index, jvmc.StackInt), f"expected int, but got {index}"
-            assert isinstance(arrayref, jvmc.StackReference), (
-                f"expected arrayref to be StackReference, but got {arrayref}"
-            )
-            if arrayref.value == 0:
-                output = "null pointer"
-            else:
-                array = state.heap.memory[arrayref.value - 1]
-                assert isinstance(array, jvmc.HeapArray), (
-                    f"expected HeapArray, but got {array}"
-                )
-                # Check for out of bounds
-                if not (0 <= index.value and index.value < len(array.values)):
-                    output = "out of bounds"
-                else:
-                    value = array.values[index.value]
-                    frame.stack.push(jvmc.StackInt(value))
-                    frame.pc += 1
-
-        case jvm.InvokeVirtual(method=m):
-            # Handle java.lang.String.equals
-            if m.encode().startswith("java.lang.String.equals"):
-                ref1, ref2 = frame.stack.pop(), frame.stack.pop()
-                assert isinstance(ref1, jvmc.StackReference), (
-                    f"expected ref1 to be StackReference, but got {ref1}"
-                )
-                assert isinstance(ref2, jvmc.StackReference), (
-                    f"expected ref2 to be StackReference, but got {ref2}"
-                )
-                if ref1.value == 0 or ref2.value == 0:
-                    output = "null pointer"
-                else:
-                    string1 = state.heap.memory[ref1.value - 1]
-                    string2 = state.heap.memory[ref2.value - 1]
-                    assert isinstance(string1, jvmc.HeapString), (
-                        f"expected HeapString, but got {string1}"
-                    )
-                    assert isinstance(string2, jvmc.HeapString), (
-                        f"expected HeapString, but got {string2}"
-                    )
-                    result = string1.content == string2.content
-                    frame.stack.push(jvmc.StackInt(1 if result else 0))
-                    frame.pc += 1
-            else:
-                raise NotImplementedError(opr.help())
-
-        case jvm.InvokeStatic(method=abs_methodid):
-            # Create a new frame for the method
-            newframe: jvmc.Frame = jvmc.Frame.from_method(bc.getmethod(abs_methodid))
-            # Push parameters from the current frame's stack to the new frame's locals
-            # Stack: arg1, arg2, ..., argN (top of the stack is the last argument)
-            numparams = len(abs_methodid.methodid.params)
-            for i in range(numparams):
-                newframe.locals[numparams - i - 1] = frame.stack.pop()
-            # Push the new frame onto the call stack, to be the frame executed from in the next step
-            state.frames.push(newframe)
-
-        case jvm.Negate():
-            value = frame.stack.pop()
-            assert isinstance(value, jvmc.StackInt), (
-                f"expected StackInt, but got {value}"
-            )
-            frame.stack.push(jvmc.StackInt(-value.value))
-            frame.pc += 1
-
-        case a:
-            raise NotImplementedError(a.help())
-
-    assert isinstance(output, (jvmc.State, str))
-
-    return pc, output
+SymbolicInput = z3.ArithRef | SymbolicArrayInput
 
 
 def initial(bc: jpamb.Bytecode, methodid: jvm.AbsMethodID, input: jpamb.Input):
@@ -351,8 +56,6 @@ def initial(bc: jpamb.Bytecode, methodid: jvm.AbsMethodID, input: jpamb.Input):
 
 
 def interpret():
-    """The concolic intepreter.b"""
-
     methodid, input, max_steps = jpamb.getcase(
         "coverage",
         "1.0",
@@ -379,102 +82,315 @@ def interpret():
             break
 
 
-def fuzz_input(rand: random.Random, methodid: jvm.AbsMethodID) -> jpamb.case.Input:
-    input = []
-    # 1. come up with possible inputs
-    for p in methodid.extension.params:
-        match p:
-            case jvm.Int():
-                input.append(jpamb.case.Int(rand.randint(-(1 << 31), 1 << 31)))
-            case jvm.Boolean():
-                input.append(jpamb.case.Boolean(1 == rand.randint(0, 1)))
-            case a:
-                raise NotImplementedError(
-                    "Don't know how to create random values for {input}"
+
+def make_symbolic_inputs(input_types: list[jvm.Type]) -> list[SymbolicInput]:
+    inputs: list[SymbolicInput] = []
+    for index, input_type in enumerate(input_types):
+        if isinstance(input_type, jvm.Array):
+            inputs.append(
+                SymbolicArrayInput(
+                    z3.Int(f"input_{index}_length"),
+                    tuple(
+                        z3.Int(f"input_{index}_element_{element_index}")
+                        for element_index in range(MAX_SYMBOLIC_ARRAY_LENGTH)
+                    ),
                 )
+            )
+        else:
+            inputs.append(z3.Int(f"input_{index}"))
+    return inputs
 
-    return jpamb.case.Input(tuple(input))
 
-def interesting(state: SymState)-> bool:
-    return False
+@dataclass
+class ConcolicExecution:
+    outcome: str
+    path_constraints: list[z3.BoolRef]
+    steps: int
 
-def concolicAnalyse(bc : jpamb.Bytecode, pc : jvmc.PC, inputs : list[tuple[str, jvm.Type]], max_depth : int):
-  # assuming only integers, create symbolic vars for all input
-  locals = z3.Ints(" ".join(i_name for i_name, _ in inputs))
-  # create state.
-  state = SymState.from_locals(locals)
 
-  # Create a stack to do depth first search with.
-  stack : list[tuple[jvmc.PC, SymState, SymPath, int]] = [(pc, state, [], 0)]
+def make_initial_states(
+    bc: jpamb.Bytecode,
+    methodid: jvm.AbsMethodID,
+    input_types: list[jvm.Type],
+    concrete_values: list[ConcreteInput],
+) -> tuple[jvmc.State, SymState, list[SymbolicInput]]:
+    method = bc.getmethod(methodid)
+    if len(concrete_values) != len(input_types):
+        raise ValueError("Concrete input count does not match method parameters")
 
-  # As long as the stack is not empty
-  while stack:
-    # pop the end of the stack
-    (pc, state, path, n) = stack.pop()
+    concrete_frame = jvmc.Frame.from_method(method)
+    concrete_state = jvmc.State(
+        jvmc.Heap(), jvmc.CallStack.from_frames([concrete_frame])
+    )
+    symbolic_state = SymState.from_locals(bc, methodid, [])
+    symbolic_inputs = make_symbolic_inputs(input_types)
 
-    # Check if state does something we want to warn the user about.
-    if interesting(state):
-      return "found interesting state"
+    for index, (input_type, value) in enumerate(zip(input_types, concrete_values)):
+        if isinstance(input_type, jvm.Boolean):
+            symbolic_input = symbolic_inputs[index]
+            concrete_frame.locals[index] = jvmc.StackInt(1 if value else 0)
+            symbolic_state.frame.locals[index] = symbolic_input
+        elif isinstance(input_type, jvm.Int):
+            symbolic_input = symbolic_inputs[index]
+            concrete_frame.locals[index] = jvmc.StackInt(value)
+            symbolic_state.frame.locals[index] = symbolic_input
+        elif isinstance(input_type, jvm.Array):
+            if len(value) > MAX_SYMBOLIC_ARRAY_LENGTH:
+                raise ValueError(
+                    f"Concrete array input length cannot exceed "
+                    f"{MAX_SYMBOLIC_ARRAY_LENGTH}"
+                )
+            symbolic_input = symbolic_inputs[index]
 
-    # otherwise create the list of next branches 
-    for (pc, state_, pathc) in step(bc, state):
-        # add new path constraints to the path
-        path_ = path + pathc
+            concrete_ref = concrete_state.heap.new(
+                jvmc.HeapArray(input_type.contains, list(value))
+            )
+            symbolic_values = z3.K(z3.IntSort(), z3.IntVal(0))
+            for element_index, element in enumerate(symbolic_input.elements):
+                symbolic_values = z3.Store(
+                    symbolic_values, z3.IntVal(element_index), element
+                )
+            symbolic_ref = symbolic_state.allocate(
+                SymArray(
+                    input_type.contains,
+                    symbolic_input.length,
+                    symbolic_values,
+                )
+            )
+            concrete_frame.locals[index] = concrete_ref
+            symbolic_state.frame.locals[index] = symbolic_ref
+        else:
+            raise NotImplementedError(
+                f"Concolic inputs of type {input_type} are not supported yet"
+            )
 
-        solver = z3.Solver()
-        solver.add(*path_)
-        # check if path is reachable
-        if solver.check() != z3.unsat: 
-          continue
+    return concrete_state, symbolic_state, symbolic_inputs
 
-        # append stack if within limits
-        if n < max_depth:
-          stack.append((pc, state_, path_, n + 1))
 
-  return f"all is fine, uptil depth {max_depth}"
+def input_constraints(
+    input_types: list[jvm.Type], symbolic_inputs: list[SymbolicInput]
+) -> list[z3.BoolRef]:
+    constraints = []
+    for input_type, symbolic_input in zip(input_types, symbolic_inputs):
+        if isinstance(input_type, jvm.Int):
+            constraints.extend([
+                symbolic_input >= MIN_SYMBOLIC_INT_INPUT,
+                symbolic_input <= MAX_SYMBOLIC_INT_INPUT,
+            ])
+        elif isinstance(input_type, jvm.Boolean):
+            constraints.extend([symbolic_input >= 0, symbolic_input <= 1])
+        elif isinstance(input_type, jvm.Array):
+            constraints.extend([
+                symbolic_input.length >= 0,
+                symbolic_input.length <= MAX_SYMBOLIC_ARRAY_LENGTH,
+            ])
+            element_min = 0  if isinstance(input_type.contains, jvm.Char) else MIN_SYMBOLIC_INT_INPUT
+            element_max = (
+                (1 << 16) if isinstance(input_type.contains, jvm.Char) else MAX_SYMBOLIC_INT_INPUT
+            )
+            for element in symbolic_input.elements:
+                constraints.extend([
+                    element >= element_min,
+                    element < element_max,
+                ])
+    return constraints
+
+# Checks if a constraints are satisfiable
+# Returns None if not, and a set of values if yes
+def solver_model(
+    constraints: tuple[z3.BoolRef, ...] | list[z3.BoolRef],
+    symbolic_inputs: list[SymbolicInput],
+) -> list[ConcreteInput] | None:
+    has_array_input = any(
+        isinstance(symbolic_input, SymbolicArrayInput)
+        for symbolic_input in symbolic_inputs
+    )
+    solver = z3.Solver()
+    solver.add(*constraints)
+
+    result = solver.check()
+
+    if result == z3.unsat:
+        return None
+    model = solver.model()
+    values: list[ConcreteInput] = []
+    for symbolic_input in symbolic_inputs:
+        if isinstance(symbolic_input, SymbolicArrayInput):
+            length = model.eval(
+                symbolic_input.length, model_completion=True
+            ).as_long()
+            values.append(
+                tuple(
+                    model.eval(element, model_completion=True).as_long()
+                    for element in symbolic_input.elements[:length]
+                )
+            )
+        else:
+            values.append(model.eval(symbolic_input, model_completion=True).as_long())
+
+    return values
+
+
+def evaluate_condition(expression: z3.BoolRef, model_values: list[ConcreteInput]) -> bool:
+    substitutions = []
+    for index, value in enumerate(model_values):
+        if isinstance(value, tuple):
+            substitutions.append(
+                (z3.Int(f"input_{index}_length"), z3.IntVal(len(value)))
+            )
+            for element_index in range(MAX_SYMBOLIC_ARRAY_LENGTH):
+                element_value = value[element_index] if element_index < len(value) else 0
+                substitutions.append(
+                    (
+                        z3.Int(f"input_{index}_element_{element_index}"),
+                        z3.IntVal(element_value),
+                    )
+                )
+        else:
+            substitutions.append((z3.Int(f"input_{index}"), z3.IntVal(value)))
+    evaluated = z3.simplify(z3.substitute(expression, *substitutions))
+    if z3.is_true(evaluated):
+        return True
+    if z3.is_false(evaluated):
+        return False
+
+
+def _run_concolic_path(
+    bc: jpamb.Bytecode,
+    methodid: jvm.AbsMethodID,
+    input_types: list[jvm.Type],
+    concrete_values: list[ConcreteInput],
+    max_steps: int,
+) -> ConcolicExecution:
+    """Run exactly the path selected by concrete_values, tracking its symbols."""
+    concrete_state, symbolic_state, symbolic_inputs = make_initial_states(
+        bc, methodid, input_types, concrete_values
+    )
+
+    domain_constraints = input_constraints(input_types, symbolic_inputs)
+
+    branch_decisions: list[z3.BoolRef] = []
+    steps = 0
+
+    while steps < max_steps:
+        if not concrete_state.frames:
+            return ConcolicExecution("ok", branch_decisions, steps)
+
+        symbolic_successors = symbolic_step(
+            bc, symbolic_state.clone(),
+            tuple(domain_constraints + branch_decisions)
+        )
+
+        _, concrete_result = step(bc, concrete_state)
+        steps += 1
+
+        if len(symbolic_successors) == 1:
+            symbolic_state, _ = symbolic_successors[0]
+            if isinstance(concrete_result, str):
+                return ConcolicExecution(concrete_result, branch_decisions, steps)
+            concrete_state = concrete_result
+            continue
+
+        selected = None
+        for candidate_state, candidate_path in symbolic_successors:
+            decision = candidate_path[-1]
+            if evaluate_condition(decision, concrete_values):
+                selected = (candidate_state, decision)
+                break
+        if selected is None:
+            raise RuntimeError("No symbolic successor matched the concrete execution")
+
+        symbolic_state, taken_decision = selected
+        branch_decisions.append(taken_decision)
+
+        if isinstance(concrete_result, str):
+            return ConcolicExecution(concrete_result, branch_decisions, steps)
+        concrete_state = concrete_result
+
+    return ConcolicExecution("*", branch_decisions, steps)
+
+
+def concolicAnalyse(
+    bc: jpamb.Bytecode,
+    methodid: jvm.AbsMethodID,
+    inputs: list[tuple[str, jvm.Type]],
+    max_depth: int,
+) -> set[str]:
+    if max_depth < 0:
+        raise ValueError("max_depth must be non-negative")
+
+    input_types = [input_type for _, input_type in inputs]
+    initial_values: list[ConcreteInput] = []
+    for input_type in input_types:
+        if isinstance(input_type, jvm.Int):
+            initial_values.append(1)
+        elif isinstance(input_type, jvm.Array):
+            initial_values.append(())
+        else:
+            initial_values.append(0)
+
+    # Keep the input queue deterministic and avoid repeating concrete tests.
+    worklist: list[list[ConcreteInput]] = [initial_values]
+    seen_inputs: set[tuple[ConcreteInput, ...]] = set()
+    behaviors: set[str] = set()
+
+    while worklist:
+        concrete_values = worklist.pop(0)
+
+        # avoid repeat inputs ---
+        key = tuple(concrete_values)
+        if key in seen_inputs:
+            continue
+        if len(seen_inputs) >= MAX_PATHS:
+            behaviors.add("*")
+            break
+        seen_inputs.add(key)
+        # -----------------------
+
+        execution = _run_concolic_path(
+            bc, methodid, input_types, concrete_values, max_depth
+        )
+        behaviors.add(execution.outcome)
+
+        # Flip each branch in turn, retaining all earlier decisions.
+        for index, decision in enumerate(execution.path_constraints):
+            constraints = list(execution.path_constraints[:index])
+            constraints.append(z3.Not(decision))
+
+            variables = make_symbolic_inputs(input_types)
+            constraints.extend(input_constraints(input_types, variables))
+
+            new_values = solver_model(constraints, variables)
+            if new_values is not None and tuple(new_values) not in seen_inputs:
+                worklist.append(new_values)
+
+    return behaviors
+
 
 def analyse():
-    """The concolic analysis, e.g. in this case a (dumb) fuzzer."""
-
     methodid = jpamb.getmethodid(
         "dynamic",
         "1.0",
-        "Dynamo",
+        "Concolic",
         ["dynamic", "python"],
         for_science=True,
     )
-
     suite, eff = jpamb.setup()
     bc = jpamb.Bytecode(suite, eff, {})
 
-    MAX_STEPS = 10000
+    inputs = [
+        (f"arg{index}", input_type)
+        for index, input_type in enumerate(methodid.extension.params)
+    ]
+    behaviors = concolicAnalyse(bc, methodid, inputs, MAX_STEPS)
+    printAnswer(behaviors)
 
-    import random
 
-    # Make the randomness deterministic
-    rand = random.Random(0)
-
-    behaviors = set()
-    # Try random inputs
-    randomTries = 50
-    for i in range(randomTries):
-        input = fuzz_input(rand, methodid)
-        
-
-        # state = initial(bc, methodid, input)
-
-        # for x in range(MAX_STEPS):
-        #     _, state = step(bc, state)
-        #     if isinstance(state, str):
-        #         behaviors.add(state)
-        #         break
-        #     elif x == MAX_STEPS - 1:
-        #         behaviors.add("*")
-
+def printAnswer(behaviors: set[str]):
     for query in jpamb.QUERIES:
         if query in behaviors:
             if query == "*":
-                print(f"{query};timeout")
+                print(f"{query};maybe-timesout")
             elif query == "assertion error":
                 print(f"{query};assertion-error-found")
             elif query == "divide by zero":
@@ -501,5 +417,4 @@ def analyse():
             elif query == "out of bounds":
                 print(f"{query};no-out-of-bounds")
             else:
-                print(f"{query};found")
-
+                print(f"{query};not-found")
