@@ -100,6 +100,16 @@ jpamb.cases.Extended.unsafeNestedAffineDivisor:(IIIII)I      (1, 4, 4, 1, 20) ->
 jpamb.cases.Extended.unsafeNestedAffineDivisor:(IIIII)I      (1, 5, 3, 1, 20) -> ok
 jpamb.cases.Extended.unsafeNestedLoopDivisor:(IIIII)I        (0, 4, 0, 0, 10) -> divide by zero
 jpamb.cases.Extended.unsafeNestedLoopDivisor:(IIIII)I        (10, 2, 2, 2, 20) -> ok
+jpamb.cases.FuzzingChallenges.arrayChecksum:([C)V            ([C:'c', 'o', 'v', 'e', 'r', 'a', 'g', '!']) -> ok
+jpamb.cases.FuzzingChallenges.arrayChecksum:([C)V            ([C:'c', 'o', 'v', 'e', 'r', 'a', 'g', 'e']) -> assertion error
+jpamb.cases.FuzzingChallenges.checksumArrayIndex:([C)I       ([C:'b', 'o', 'v', 'e', 'r', 'a', 'g', 'e']) -> ok
+jpamb.cases.FuzzingChallenges.checksumArrayIndex:([C)I       ([C:'c', 'o', 'v', 'e', 'r', 'a', 'g', 'e']) -> out of bounds
+jpamb.cases.FuzzingChallenges.gatedArithmetic:(IIII)I        (324508638, 1047, 29, 1096702) -> ok
+jpamb.cases.FuzzingChallenges.gatedArithmetic:(IIII)I        (324508639, 1047, 29, 1096702) -> divide by zero
+jpamb.cases.FuzzingChallenges.gatedArithmetic:(IIII)I        (324508639, 1047, 29, 1096703) -> ok
+jpamb.cases.FuzzingChallenges.gatedArrayIndex:(III)I         (324508638, 101, -1) -> ok
+jpamb.cases.FuzzingChallenges.gatedArrayIndex:(III)I         (324508639, 100, 0) -> ok
+jpamb.cases.FuzzingChallenges.gatedArrayIndex:(III)I         (324508639, 101, -1) -> out of bounds
 jpamb.cases.Loops.decrementLoop:(I)V                         (7) -> ok
 jpamb.cases.Loops.decrementLoop:(I)V                         (8) -> assertion error
 jpamb.cases.Loops.doWhileDivision:(II)I                      (0, 0) -> divide by zero

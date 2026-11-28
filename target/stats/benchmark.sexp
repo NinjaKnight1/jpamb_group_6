@@ -351,198 +351,6 @@
     )
     :results (ok)
   )
-  :"jpamb.cases.BitOperations.bitshiftLeft:(I)V" (control
-    :coverage (
-      :"jpamb.cases.BitOperations.bitshiftLeft:(I)V" (coverage
-        :reachable (0 1 2 3 4 5 6 7 8 9 13)
-      )
-    )
-    :results ("assertion error" ok)
-  )
-  :"jpamb.cases.BitOperations.bitshiftLeft!(1)V" (control
-    :coverage (
-      :"jpamb.cases.BitOperations.bitshiftLeft:(I)V" (coverage
-        :reachable (0 1 2 3 4 5 6 7 8 9)
-      )
-    )
-    :results ("assertion error")
-  )
-  :"jpamb.cases.BitOperations.bitshiftLeft!(4)V" (control
-    :coverage (
-      :"jpamb.cases.BitOperations.bitshiftLeft:(I)V" (coverage
-        :reachable (0 1 2 3 4 5 6 7 8 13)
-      )
-    )
-    :results (ok)
-  )
-  :"jpamb.cases.BitOperations.bitshiftRight:(I)V" (control
-    :coverage (
-      :"jpamb.cases.BitOperations.bitshiftRight:(I)V" (coverage
-        :reachable (0 1 2 3 4 5 6 7 8 9 13)
-      )
-    )
-    :results ("assertion error" ok)
-  )
-  :"jpamb.cases.BitOperations.bitshiftRight!(10000)V" (control
-    :coverage (
-      :"jpamb.cases.BitOperations.bitshiftRight:(I)V" (coverage
-        :reachable (0 1 2 3 4 5 6 7 8 9)
-      )
-    )
-    :results ("assertion error")
-  )
-  :"jpamb.cases.BitOperations.bitshiftRight!(128)V" (control
-    :coverage (
-      :"jpamb.cases.BitOperations.bitshiftRight:(I)V" (coverage
-        :reachable (0 1 2 3 4 5 6 7 8 13)
-      )
-    )
-    :results (ok)
-  )
-  :"jpamb.cases.BitOperations.bitshiftUnsignedRight:(I)V" (control
-    :coverage (
-      :"jpamb.cases.BitOperations.bitshiftUnsignedRight:(I)V" (coverage
-        :reachable (0 1 2 3 4 5 6 7 8 9 13)
-      )
-    )
-    :results ("assertion error" ok)
-  )
-  :"jpamb.cases.BitOperations.bitshiftUnsignedRight!(-1)V" (control
-    :coverage (
-      :"jpamb.cases.BitOperations.bitshiftUnsignedRight:(I)V" (coverage
-        :reachable (0 1 2 3 4 5 6 7 8 9)
-      )
-    )
-    :results ("assertion error")
-  )
-  :"jpamb.cases.BitOperations.bitshiftUnsignedRight!(128)V" (control
-    :coverage (
-      :"jpamb.cases.BitOperations.bitshiftUnsignedRight:(I)V" (coverage
-        :reachable (0 1 2 3 4 5 6 7 8 13)
-      )
-    )
-    :results (ok)
-  )
-  :"jpamb.cases.BitOperations.bitwiseAnd:(II)V" (control
-    :coverage (
-      :"jpamb.cases.BitOperations.bitwiseAnd:(II)V" (coverage
-        :reachable (0 1 2 3 4 5 6 7 8 12)
-      )
-    )
-    :results ("assertion error" ok)
-  )
-  :"jpamb.cases.BitOperations.bitwiseAnd!(10000, 4)V" (control
-    :coverage (
-      :"jpamb.cases.BitOperations.bitwiseAnd:(II)V" (coverage
-        :reachable (0 1 2 3 4 5 6 7 8)
-      )
-    )
-    :results ("assertion error")
-  )
-  :"jpamb.cases.BitOperations.bitwiseAnd!(128, 128)V" (control
-    :coverage (
-      :"jpamb.cases.BitOperations.bitwiseAnd:(II)V" (coverage
-        :reachable (0 1 2 3 4 5 6 7 12)
-      )
-    )
-    :results (ok)
-  )
-  :"jpamb.cases.BitOperations.bitwiseNot:(I)V" (control
-    :coverage (
-      :"jpamb.cases.BitOperations.bitwiseNot:(I)V" (coverage
-        :reachable (0 1 2 3 4 5 6 7 8 9 13)
-      )
-    )
-    :results ("assertion error" ok)
-  )
-  :"jpamb.cases.BitOperations.bitwiseNot!(10000)V" (control
-    :coverage (
-      :"jpamb.cases.BitOperations.bitwiseNot:(I)V" (coverage
-        :reachable (0 1 2 3 4 5 6 7 8 9)
-      )
-    )
-    :results ("assertion error")
-  )
-  :"jpamb.cases.BitOperations.bitwiseNot!(128)V" (control
-    :coverage (
-      :"jpamb.cases.BitOperations.bitwiseNot:(I)V" (coverage
-        :reachable (0 1 2 3 4 5 6 7 8 13)
-      )
-    )
-    :results (ok)
-  )
-  :"jpamb.cases.BitOperations.bitwiseOr:(II)V" (control
-    :coverage (
-      :"jpamb.cases.BitOperations.bitwiseOr:(II)V" (coverage
-        :reachable (0 1 2 3 4 5 6 7 8 9 13)
-      )
-    )
-    :results ("assertion error" ok)
-  )
-  :"jpamb.cases.BitOperations.bitwiseOr!(10000, 2)V" (control
-    :coverage (
-      :"jpamb.cases.BitOperations.bitwiseOr:(II)V" (coverage
-        :reachable (0 1 2 3 4 5 6 7 8 9)
-      )
-    )
-    :results ("assertion error")
-  )
-  :"jpamb.cases.BitOperations.bitwiseOr!(128, 3)V" (control
-    :coverage (
-      :"jpamb.cases.BitOperations.bitwiseOr:(II)V" (coverage
-        :reachable (0 1 2 3 4 5 6 7 8 13)
-      )
-    )
-    :results (ok)
-  )
-  :"jpamb.cases.BitOperations.drawInt:(I)V" (control
-    :coverage (
-      :"jpamb.cases.BitOperations.drawInt:(I)V" (coverage
-        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31)
-      )
-    )
-    :results ("assertion error" ok)
-  )
-  :"jpamb.cases.BitOperations.drawInt!(32)V" (control
-    :coverage (
-      :"jpamb.cases.BitOperations.drawInt:(I)V" (coverage
-        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23)
-      )
-    )
-    :results (ok)
-  )
-  :"jpamb.cases.BitOperations.drawInt!(4)V" (control
-    :coverage (
-      :"jpamb.cases.BitOperations.drawInt:(I)V" (coverage
-        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31)
-      )
-    )
-    :results ("assertion error")
-  )
-  :"jpamb.cases.BitOperations.xor:(II)V" (control
-    :coverage (
-      :"jpamb.cases.BitOperations.xor:(II)V" (coverage
-        :reachable (0 1 2 3 4 5 6 7 8 12)
-      )
-    )
-    :results ("assertion error" ok)
-  )
-  :"jpamb.cases.BitOperations.xor!(10, 10)V" (control
-    :coverage (
-      :"jpamb.cases.BitOperations.xor:(II)V" (coverage
-        :reachable (0 1 2 3 4 5 6 7 8)
-      )
-    )
-    :results ("assertion error")
-  )
-  :"jpamb.cases.BitOperations.xor!(4, 0)V" (control
-    :coverage (
-      :"jpamb.cases.BitOperations.xor:(II)V" (coverage
-        :reachable (0 1 2 3 4 5 6 7 12)
-      )
-    )
-    :results (ok)
-  )
   :"jpamb.cases.Calls.allPrimesArePositive:(I)V" (control
     :coverage (
       :"jpamb.cases.Calls.allPrimesArePositive:(I)V" (coverage
@@ -1488,10 +1296,10 @@
   :"jpamb.cases.Extended.unsafeComputedRemainder:(IIIII)I" (control
     :coverage (
       :"jpamb.cases.Extended.unsafeComputedRemainder:(IIIII)I" (coverage
-        :reachable (0 1 2 3 4 5 6 7 8 9 10 12 13 14 15 16 17 18 19)
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 15 16 17 18 19)
       )
     )
-    :results ("divide by zero" ok)
+    :results (ok)
   )
   :"jpamb.cases.Extended.unsafeComputedRemainder!(0, 3, 4, -11, 20)I" (control
     :coverage (
@@ -1500,14 +1308,6 @@
       )
     )
     :results (ok)
-  )
-  :"jpamb.cases.Extended.unsafeComputedRemainder!(1, 3, 4, -12, 20)I" (control
-    :coverage (
-      :"jpamb.cases.Extended.unsafeComputedRemainder:(IIIII)I" (coverage
-        :reachable (0 1 2 3 4 5 6 7 8 9 10)
-      )
-    )
-    :results ("divide by zero")
   )
   :"jpamb.cases.Extended.unsafeLoopOffsetDivisor:(IIII)I" (control
     :coverage (
@@ -1605,6 +1405,118 @@
     )
     :results (ok)
   )
+  :"jpamb.cases.FuzzingChallenges.arrayChecksum:([C)V" (control
+    :coverage (
+      :"jpamb.cases.FuzzingChallenges.arrayChecksum:([C)V" (coverage
+        :reachable (0 1 2 3 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24)
+      )
+    )
+    :results ("assertion error" ok)
+  )
+  :"jpamb.cases.FuzzingChallenges.arrayChecksum!([C:'c', 'o', 'v', 'e', 'r', 'a', 'g', '!'])V" (control
+    :coverage (
+      :"jpamb.cases.FuzzingChallenges.arrayChecksum:([C)V" (coverage
+        :reachable (0 1 2 3 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.FuzzingChallenges.arrayChecksum!([C:'c', 'o', 'v', 'e', 'r', 'a', 'g', 'e'])V" (control
+    :coverage (
+      :"jpamb.cases.FuzzingChallenges.arrayChecksum:([C)V" (coverage
+        :reachable (0 1 2 3 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.FuzzingChallenges.checksumArrayIndex:([C)I" (control
+    :coverage (
+      :"jpamb.cases.FuzzingChallenges.checksumArrayIndex:([C)I" (coverage
+        :reachable (0 1 2 3 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25)
+      )
+    )
+    :results (ok "out of bounds")
+  )
+  :"jpamb.cases.FuzzingChallenges.checksumArrayIndex!([C:'b', 'o', 'v', 'e', 'r', 'a', 'g', 'e'])I" (control
+    :coverage (
+      :"jpamb.cases.FuzzingChallenges.checksumArrayIndex:([C)I" (coverage
+        :reachable (0 1 2 3 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.FuzzingChallenges.checksumArrayIndex!([C:'c', 'o', 'v', 'e', 'r', 'a', 'g', 'e'])I" (control
+    :coverage (
+      :"jpamb.cases.FuzzingChallenges.checksumArrayIndex:([C)I" (coverage
+        :reachable (0 1 2 3 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25)
+      )
+    )
+    :results ("out of bounds")
+  )
+  :"jpamb.cases.FuzzingChallenges.gatedArithmetic:(IIII)I" (control
+    :coverage (
+      :"jpamb.cases.FuzzingChallenges.gatedArithmetic:(IIII)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30)
+      )
+    )
+    :results ("divide by zero" ok)
+  )
+  :"jpamb.cases.FuzzingChallenges.gatedArithmetic!(324508638, 1047, 29, 1096702)I" (control
+    :coverage (
+      :"jpamb.cases.FuzzingChallenges.gatedArithmetic:(IIII)I" (coverage
+        :reachable (0 1 2 3 4)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.FuzzingChallenges.gatedArithmetic!(324508639, 1047, 29, 1096702)I" (control
+    :coverage (
+      :"jpamb.cases.FuzzingChallenges.gatedArithmetic:(IIII)I" (coverage
+        :reachable (0 1 2 5 6 7 8 9 10 13 14 15 16 17 18 19 20 21 22 23 26 27 28 29 30)
+      )
+    )
+    :results ("divide by zero")
+  )
+  :"jpamb.cases.FuzzingChallenges.gatedArithmetic!(324508639, 1047, 29, 1096703)I" (control
+    :coverage (
+      :"jpamb.cases.FuzzingChallenges.gatedArithmetic:(IIII)I" (coverage
+        :reachable (0 1 2 5 6 7 8 9 10 13 14 15 16 17 18 19 20 21 22 23 24 25)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.FuzzingChallenges.gatedArrayIndex:(III)I" (control
+    :coverage (
+      :"jpamb.cases.FuzzingChallenges.gatedArrayIndex:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 12 13 14 15 16 17 18 19 20)
+      )
+    )
+    :results (ok "out of bounds")
+  )
+  :"jpamb.cases.FuzzingChallenges.gatedArrayIndex!(324508638, 101, -1)I" (control
+    :coverage (
+      :"jpamb.cases.FuzzingChallenges.gatedArrayIndex:(III)I" (coverage
+        :reachable (0 1 2 3 4)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.FuzzingChallenges.gatedArrayIndex!(324508639, 100, 0)I" (control
+    :coverage (
+      :"jpamb.cases.FuzzingChallenges.gatedArrayIndex:(III)I" (coverage
+        :reachable (0 1 2 5 6 7 8 9 12 13 14 15 16 17 18 19 20)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.FuzzingChallenges.gatedArrayIndex!(324508639, 101, -1)I" (control
+    :coverage (
+      :"jpamb.cases.FuzzingChallenges.gatedArrayIndex:(III)I" (coverage
+        :reachable (0 1 2 5 6 7 8 9 12 13 14 15 16 17 18 19)
+      )
+    )
+    :results ("out of bounds")
+  )
   :"jpamb.cases.Loops.decrementLoop:(I)V" (control
     :coverage (
       :"jpamb.cases.Loops.decrementLoop:(I)V" (coverage
@@ -1696,10 +1608,10 @@
   :"jpamb.cases.Loops.loopRemainder:(II)I" (control
     :coverage (
       :"jpamb.cases.Loops.loopRemainder:(II)I" (coverage
-        :reachable (0 1 2 3 4 5 6 7 8 9 13 14)
+        :reachable (0 1 2 3 4 5 6 13 14)
       )
     )
-    :results ("divide by zero" ok)
+    :results (ok)
   )
   :"jpamb.cases.Loops.loopRemainder!(0, 0)I" (control
     :coverage (
@@ -1708,14 +1620,6 @@
       )
     )
     :results (ok)
-  )
-  :"jpamb.cases.Loops.loopRemainder!(0, 1)I" (control
-    :coverage (
-      :"jpamb.cases.Loops.loopRemainder:(II)I" (coverage
-        :reachable (0 1 2 3 4 5 6 7 8 9)
-      )
-    )
-    :results ("divide by zero")
   )
   :"jpamb.cases.Loops.multiplicationLoop:(I)V" (control
     :coverage (
@@ -2200,10 +2104,10 @@
   :"jpamb.cases.Operators.branchRemainder:(ZI)I" (control
     :coverage (
       :"jpamb.cases.Operators.branchRemainder:(ZI)I" (coverage
-        :reachable (0 1 2 3 4 6 7)
+        :reachable (0 1 6 7)
       )
     )
-    :results ("divide by zero" ok)
+    :results (ok)
   )
   :"jpamb.cases.Operators.branchRemainder!(false, 0)I" (control
     :coverage (
@@ -2213,29 +2117,13 @@
     )
     :results (ok)
   )
-  :"jpamb.cases.Operators.branchRemainder!(true, 0)I" (control
-    :coverage (
-      :"jpamb.cases.Operators.branchRemainder:(ZI)I" (coverage
-        :reachable (0 1 2 3 4)
-      )
-    )
-    :results ("divide by zero")
-  )
   :"jpamb.cases.Operators.directRemainder:(II)I" (control
     :coverage (
       :"jpamb.cases.Operators.directRemainder:(II)I" (coverage
         :reachable (0 1 2 3)
       )
     )
-    :results ("divide by zero" ok)
-  )
-  :"jpamb.cases.Operators.directRemainder!(2, 0)I" (control
-    :coverage (
-      :"jpamb.cases.Operators.directRemainder:(II)I" (coverage
-        :reachable (0 1 2)
-      )
-    )
-    :results ("divide by zero")
+    :results (ok)
   )
   :"jpamb.cases.Operators.directRemainder!(8, 3)I" (control
     :coverage (
@@ -2320,7 +2208,7 @@
   :"jpamb.cases.Overflow.arrayIndexAfterOverflow:(I)I" (control
     :coverage (
       :"jpamb.cases.Overflow.arrayIndexAfterOverflow:(I)I" (coverage
-        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15)
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17)
       )
     )
     :results (ok "out of bounds")
@@ -2336,355 +2224,10 @@
   :"jpamb.cases.Overflow.arrayIndexAfterOverflow!(2147483647)I" (control
     :coverage (
       :"jpamb.cases.Overflow.arrayIndexAfterOverflow:(I)I" (coverage
-        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14)
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 16 17)
       )
     )
     :results ("out of bounds")
-  )
-  :"jpamb.cases.Randomness.branchOverlap:(Ljpamb/utils/Smith;)V" (control
-    :coverage (
-      :"jpamb.cases.Randomness.branchOverlap:(Ljpamb/utils/Smith;)V" (coverage
-        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 24)
-      )
-    )
-    :results ("assertion error" "divide by zero" ok)
-  )
-  :"jpamb.cases.Randomness.branchOverlap!(r'0000')V" (control
-    :coverage (
-      :"jpamb.cases.Randomness.branchOverlap:(Ljpamb/utils/Smith;)V" (coverage
-        :reachable (0 1 2 3 4 5 6 13 14 15 16 17 18 19 20)
-      )
-    )
-    :results ("assertion error")
-  )
-  :"jpamb.cases.Randomness.branchOverlap!(r'0101')V" (control
-    :coverage (
-      :"jpamb.cases.Randomness.branchOverlap:(Ljpamb/utils/Smith;)V" (coverage
-        :reachable (0 1 2 3 4 5 6 7 8 9 10 11)
-      )
-    )
-    :results ("divide by zero")
-  )
-  :"jpamb.cases.Randomness.branchOverlap!(r'010110000000001')V" (control
-    :coverage (
-      :"jpamb.cases.Randomness.branchOverlap:(Ljpamb/utils/Smith;)V" (coverage
-        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 24)
-      )
-    )
-    :results (ok)
-  )
-  :"jpamb.cases.Randomness.compareInts:(Ljpamb/utils/Smith;)V" (control
-    :coverage (
-      :"jpamb.cases.Randomness.compareInts:(Ljpamb/utils/Smith;)V" (coverage
-        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 19)
-      )
-    )
-    :results ("assertion error" ok)
-  )
-  :"jpamb.cases.Randomness.compareInts!(r'1')V" (control
-    :coverage (
-      :"jpamb.cases.Randomness.compareInts:(Ljpamb/utils/Smith;)V" (coverage
-        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 15)
-      )
-    )
-    :results ("assertion error")
-  )
-  :"jpamb.cases.Randomness.compareInts!(r'100000000000000000000000000000001')V" (control
-    :coverage (
-      :"jpamb.cases.Randomness.compareInts:(Ljpamb/utils/Smith;)V" (coverage
-        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 19)
-      )
-    )
-    :results (ok)
-  )
-  :"jpamb.cases.Randomness.draw34Bits:(Ljpamb/utils/Smith;)V" (control
-    :coverage (
-      :"jpamb.cases.Randomness.draw34Bits:(Ljpamb/utils/Smith;)V" (coverage
-        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 16)
-      )
-    )
-    :results ("assertion error" ok)
-  )
-  :"jpamb.cases.Randomness.draw34Bits!(r'')V" (control
-    :coverage (
-      :"jpamb.cases.Randomness.draw34Bits:(Ljpamb/utils/Smith;)V" (coverage
-        :reachable (0 1 2 3 4 5 6 7 8 12)
-      )
-    )
-    :results ("assertion error")
-  )
-  :"jpamb.cases.Randomness.draw34Bits!(r'10000000000000000000000000000000011')V" (control
-    :coverage (
-      :"jpamb.cases.Randomness.draw34Bits:(Ljpamb/utils/Smith;)V" (coverage
-        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 16)
-      )
-    )
-    :results (ok)
-  )
-  :"jpamb.cases.Randomness.drawDependsOnArg:(ILjpamb/utils/Smith;)I" (control
-    :coverage (
-      :"jpamb.cases.Randomness.drawDependsOnArg:(ILjpamb/utils/Smith;)I" (coverage
-        :reachable (0 1 2 3 4 5 7 8)
-      )
-    )
-    :results ("divide by zero" ok)
-  )
-  :"jpamb.cases.Randomness.drawDependsOnArg!(0, r'0')I" (control
-    :coverage (
-      :"jpamb.cases.Randomness.drawDependsOnArg:(ILjpamb/utils/Smith;)I" (coverage
-        :reachable (0 1 2 7 8)
-      )
-    )
-    :results (ok)
-  )
-  :"jpamb.cases.Randomness.drawDependsOnArg!(0, r'1')I" (control
-    :coverage (
-      :"jpamb.cases.Randomness.drawDependsOnArg:(ILjpamb/utils/Smith;)I" (coverage
-        :reachable (0 1 2 3 4 5)
-      )
-    )
-    :results ("divide by zero")
-  )
-  :"jpamb.cases.Randomness.drawInCallee:(Ljpamb/utils/Smith;)V" (control
-    :coverage (
-      :"jpamb.cases.Randomness.drawInCallee:(Ljpamb/utils/Smith;)V" (coverage
-        :reachable (0 1 2 3 4 5 9)
-      )
-      :"jpamb.cases.Randomness.heads:(Ljpamb/utils/Smith;)Z" (coverage
-        :reachable (0 1 2)
-      )
-    )
-    :results ("assertion error" ok)
-  )
-  :"jpamb.cases.Randomness.drawInCallee!(r'0')V" (control
-    :coverage (
-      :"jpamb.cases.Randomness.drawInCallee:(Ljpamb/utils/Smith;)V" (coverage
-        :reachable (0 1 2 3 4 5)
-      )
-      :"jpamb.cases.Randomness.heads:(Ljpamb/utils/Smith;)Z" (coverage
-        :reachable (0 1 2)
-      )
-    )
-    :results ("assertion error")
-  )
-  :"jpamb.cases.Randomness.drawInCallee!(r'1')V" (control
-    :coverage (
-      :"jpamb.cases.Randomness.drawInCallee:(Ljpamb/utils/Smith;)V" (coverage
-        :reachable (0 1 2 3 4 9)
-      )
-      :"jpamb.cases.Randomness.heads:(Ljpamb/utils/Smith;)Z" (coverage
-        :reachable (0 1 2)
-      )
-    )
-    :results (ok)
-  )
-  :"jpamb.cases.Randomness.drawInt:(Ljpamb/utils/Smith;)V" (control
-    :coverage (
-      :"jpamb.cases.Randomness.drawInt:(Ljpamb/utils/Smith;)V" (coverage
-        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 27)
-      )
-    )
-    :results ("assertion error" "divide by zero" ok)
-  )
-  :"jpamb.cases.Randomness.drawInt!(r'0000100000000000000000000000000000001')V" (control
-    :coverage (
-      :"jpamb.cases.Randomness.drawInt:(Ljpamb/utils/Smith;)V" (coverage
-        :reachable (0 1 2 3 4 5 6 13 14 15 16 17 18 19 20 21 22 23)
-      )
-    )
-    :results ("assertion error")
-  )
-  :"jpamb.cases.Randomness.drawInt!(r'010110000000001')V" (control
-    :coverage (
-      :"jpamb.cases.Randomness.drawInt:(Ljpamb/utils/Smith;)V" (coverage
-        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 27)
-      )
-    )
-    :results (ok)
-  )
-  :"jpamb.cases.Randomness.drawInt!(r'1')V" (control
-    :coverage (
-      :"jpamb.cases.Randomness.drawInt:(Ljpamb/utils/Smith;)V" (coverage
-        :reachable (0 1 2 3 4 5 6 7 8 9 10 11)
-      )
-    )
-    :results ("divide by zero")
-  )
-  :"jpamb.cases.Randomness.drawIntOverflow:(Ljpamb/utils/Smith;)V" (control
-    :coverage (
-      :"jpamb.cases.Randomness.drawIntOverflow:(Ljpamb/utils/Smith;)V" (coverage
-        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 15)
-      )
-    )
-    :results ("assertion error" ok)
-  )
-  :"jpamb.cases.Randomness.drawIntOverflow!(r'')V" (control
-    :coverage (
-      :"jpamb.cases.Randomness.drawIntOverflow:(Ljpamb/utils/Smith;)V" (coverage
-        :reachable (0 1 2 3 4 5 6 7 8 9 10 15)
-      )
-    )
-    :results (ok)
-  )
-  :"jpamb.cases.Randomness.drawIntOverflow!(r'1111111111111111111111111111111')V" (control
-    :coverage (
-      :"jpamb.cases.Randomness.drawIntOverflow:(Ljpamb/utils/Smith;)V" (coverage
-        :reachable (0 1 2 3 4 5 6 7 8 9 10 11)
-      )
-    )
-    :results ("assertion error")
-  )
-  :"jpamb.cases.Randomness.loopUntilHeads:(Ljpamb/utils/Smith;)V" (control
-    :coverage (
-      :"jpamb.cases.Randomness.loopUntilHeads:(Ljpamb/utils/Smith;)V" (coverage
-        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 16)
-      )
-    )
-    :results (* "assertion error" ok)
-  )
-  :"jpamb.cases.Randomness.loopUntilHeads!(r'0000')V" (control
-    :coverage (
-      :"jpamb.cases.Randomness.loopUntilHeads:(Ljpamb/utils/Smith;)V" (coverage
-        :reachable (0 1 2 3 4 5 6)
-      )
-    )
-    :results (*)
-  )
-  :"jpamb.cases.Randomness.loopUntilHeads!(r'00001')V" (control
-    :coverage (
-      :"jpamb.cases.Randomness.loopUntilHeads:(Ljpamb/utils/Smith;)V" (coverage
-        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12)
-      )
-    )
-    :results ("assertion error")
-  )
-  :"jpamb.cases.Randomness.loopUntilHeads!(r'0001')V" (control
-    :coverage (
-      :"jpamb.cases.Randomness.loopUntilHeads:(Ljpamb/utils/Smith;)V" (coverage
-        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 16)
-      )
-    )
-    :results (ok)
-  )
-  :"jpamb.cases.Randomness.randomBranch:(Ljpamb/utils/Smith;)V" (control
-    :coverage (
-      :"jpamb.cases.Randomness.randomBranch:(Ljpamb/utils/Smith;)V" (coverage
-        :reachable (0 1 2 3 4 5 6 10)
-      )
-    )
-    :results ("assertion error" ok)
-  )
-  :"jpamb.cases.Randomness.randomBranch!(r'01010101')V" (control
-    :coverage (
-      :"jpamb.cases.Randomness.randomBranch:(Ljpamb/utils/Smith;)V" (coverage
-        :reachable (0 1 2 4 5 6)
-      )
-    )
-    :results ("assertion error")
-  )
-  :"jpamb.cases.Randomness.randomBranch!(r'100000')V" (control
-    :coverage (
-      :"jpamb.cases.Randomness.randomBranch:(Ljpamb/utils/Smith;)V" (coverage
-        :reachable (0 1 2 3 10)
-      )
-    )
-    :results (ok)
-  )
-  :"jpamb.cases.Randomness.randomIndex:(Ljpamb/utils/Smith;)V" (control
-    :coverage (
-      :"jpamb.cases.Randomness.randomIndex:(Ljpamb/utils/Smith;)V" (coverage
-        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14)
-      )
-    )
-    :results (ok "out of bounds")
-  )
-  :"jpamb.cases.Randomness.randomIndex!(r'0')V" (control
-    :coverage (
-      :"jpamb.cases.Randomness.randomIndex:(Ljpamb/utils/Smith;)V" (coverage
-        :reachable (0 1 2 3 4 5 8 9 10 11 12 13 14)
-      )
-    )
-    :results (ok)
-  )
-  :"jpamb.cases.Randomness.randomIndex!(r'1')V" (control
-    :coverage (
-      :"jpamb.cases.Randomness.randomIndex:(Ljpamb/utils/Smith;)V" (coverage
-        :reachable (0 1 2 3 4 5 6 7 9 10 11 12 13)
-      )
-    )
-    :results ("out of bounds")
-  )
-  :"jpamb.cases.Randomness.randomNull:(Ljpamb/utils/Smith;)V" (control
-    :coverage (
-      :"jpamb.cases.Randomness.randomNull:(Ljpamb/utils/Smith;)V" (coverage
-        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12)
-      )
-    )
-    :results ("null pointer" ok)
-  )
-  :"jpamb.cases.Randomness.randomNull!(r'0')V" (control
-    :coverage (
-      :"jpamb.cases.Randomness.randomNull:(Ljpamb/utils/Smith;)V" (coverage
-        :reachable (0 1 2 6 7 8 9 10 11)
-      )
-    )
-    :results ("null pointer")
-  )
-  :"jpamb.cases.Randomness.randomNull!(r'1')V" (control
-    :coverage (
-      :"jpamb.cases.Randomness.randomNull:(Ljpamb/utils/Smith;)V" (coverage
-        :reachable (0 1 2 3 4 5 7 8 9 10 11 12)
-      )
-    )
-    :results (ok)
-  )
-  :"jpamb.cases.Randomness.spinOnTails:(Ljpamb/utils/Smith;)V" (control
-    :coverage (
-      :"jpamb.cases.Randomness.spinOnTails:(Ljpamb/utils/Smith;)V" (coverage
-        :reachable (0 1 2 3 4)
-      )
-    )
-    :results (* ok)
-  )
-  :"jpamb.cases.Randomness.spinOnTails!(r'0')V" (control
-    :coverage (
-      :"jpamb.cases.Randomness.spinOnTails:(Ljpamb/utils/Smith;)V" (coverage
-        :reachable (0 1 2 3)
-      )
-    )
-    :results (*)
-  )
-  :"jpamb.cases.Randomness.spinOnTails!(r'1')V" (control
-    :coverage (
-      :"jpamb.cases.Randomness.spinOnTails:(Ljpamb/utils/Smith;)V" (coverage
-        :reachable (0 1 2 4)
-      )
-    )
-    :results (ok)
-  )
-  :"jpamb.cases.Randomness.twoDraws:(Ljpamb/utils/Smith;)V" (control
-    :coverage (
-      :"jpamb.cases.Randomness.twoDraws:(Ljpamb/utils/Smith;)V" (coverage
-        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 16)
-      )
-    )
-    :results ("assertion error" ok)
-  )
-  :"jpamb.cases.Randomness.twoDraws!(r'10')V" (control
-    :coverage (
-      :"jpamb.cases.Randomness.twoDraws:(Ljpamb/utils/Smith;)V" (coverage
-        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 16)
-      )
-    )
-    :results (ok)
-  )
-  :"jpamb.cases.Randomness.twoDraws!(r'11')V" (control
-    :coverage (
-      :"jpamb.cases.Randomness.twoDraws:(Ljpamb/utils/Smith;)V" (coverage
-        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12)
-      )
-    )
-    :results ("assertion error")
   )
   :"jpamb.cases.Simple.ConstantExtractionCheck:(ILjava/lang/String;)V" (control
     :coverage (
@@ -3286,126 +2829,6 @@
     )
     :results ("divide by zero")
   )
-  :"jpamb.cases.Strings.checkComplexSequence:(Ljava/lang/String;)V" (control
-    :coverage (
-      :"jpamb.cases.Strings.checkComplexSequence:(Ljava/lang/String;)V" (coverage
-        :reachable (0 1 2 3 4 5 6 10 11 12 13 14 15 16 20 21 22 23 24 25 26 30)
-      )
-    )
-    :results ("assertion error" ok)
-  )
-  :"jpamb.cases.Strings.checkComplexSequence!(s'A------Z')V" (control
-    :coverage (
-      :"jpamb.cases.Strings.checkComplexSequence:(Ljava/lang/String;)V" (coverage
-        :reachable (0 1 2 3 4 5 10 11 12 13 14 15 20 21 22 23 24 25 26)
-      )
-    )
-    :results ("assertion error")
-  )
-  :"jpamb.cases.Strings.checkComplexSequence!(s'A---B---X')V" (control
-    :coverage (
-      :"jpamb.cases.Strings.checkComplexSequence:(Ljava/lang/String;)V" (coverage
-        :reachable (0 1 2 3 4 5 10 11 12 13 14 15 16)
-      )
-    )
-    :results ("assertion error")
-  )
-  :"jpamb.cases.Strings.checkComplexSequence!(s'A---B---Z')V" (control
-    :coverage (
-      :"jpamb.cases.Strings.checkComplexSequence:(Ljava/lang/String;)V" (coverage
-        :reachable (0 1 2 3 4 5 10 11 12 13 14 15 20 21 22 23 24 25 30)
-      )
-    )
-    :results (ok)
-  )
-  :"jpamb.cases.Strings.checkComplexSequence!(s'B------Z')V" (control
-    :coverage (
-      :"jpamb.cases.Strings.checkComplexSequence:(Ljava/lang/String;)V" (coverage
-        :reachable (0 1 2 3 4 5 6)
-      )
-    )
-    :results ("assertion error")
-  )
-  :"jpamb.cases.Strings.checkExtension:(Ljava/lang/String;)V" (control
-    :coverage (
-      :"jpamb.cases.Strings.checkExtension:(Ljava/lang/String;)V" (coverage
-        :reachable (0 1 2 3 4 5 6 10 11 12 13 14 15 16 20)
-      )
-    )
-    :results ("assertion error" ok)
-  )
-  :"jpamb.cases.Strings.checkExtension!(s'.pdf')V" (control
-    :coverage (
-      :"jpamb.cases.Strings.checkExtension:(Ljava/lang/String;)V" (coverage
-        :reachable (0 1 2 3 4 5 10 11 12 13 14 15 16)
-      )
-    )
-    :results ("assertion error")
-  )
-  :"jpamb.cases.Strings.checkExtension!(s'document.doc')V" (control
-    :coverage (
-      :"jpamb.cases.Strings.checkExtension:(Ljava/lang/String;)V" (coverage
-        :reachable (0 1 2 3 4 5 6)
-      )
-    )
-    :results ("assertion error")
-  )
-  :"jpamb.cases.Strings.checkExtension!(s'document.pdf')V" (control
-    :coverage (
-      :"jpamb.cases.Strings.checkExtension:(Ljava/lang/String;)V" (coverage
-        :reachable (0 1 2 3 4 5 10 11 12 13 14 15 20)
-      )
-    )
-    :results (ok)
-  )
-  :"jpamb.cases.Strings.sayHello2:(Ljava/lang/String;)V" (control
-    :coverage (
-      :"jpamb.cases.Strings.sayHello2:(Ljava/lang/String;)V" (coverage
-        :reachable (0 1 2 3 4 5 6 10 11 12 13 14 15 20)
-      )
-    )
-    :results ("assertion error" ok)
-  )
-  :"jpamb.cases.Strings.sayHello2!(s'good morning')V" (control
-    :coverage (
-      :"jpamb.cases.Strings.sayHello2:(Ljava/lang/String;)V" (coverage
-        :reachable (0 1 2 3 4 5 10 11 12 13 14 15 20)
-      )
-    )
-    :results (ok)
-  )
-  :"jpamb.cases.Strings.sayHello2!(s'morning')V" (control
-    :coverage (
-      :"jpamb.cases.Strings.sayHello2:(Ljava/lang/String;)V" (coverage
-        :reachable (0 1 2 3 4 5 6)
-      )
-    )
-    :results ("assertion error")
-  )
-  :"jpamb.cases.Strings.sayHello3:(Ljava/lang/String;)V" (control
-    :coverage (
-      :"jpamb.cases.Strings.sayHello3:(Ljava/lang/String;)V" (coverage
-        :reachable (0 1 2 3 4 5 6 10 11 12 13 14 15 20)
-      )
-    )
-    :results ("assertion error" ok)
-  )
-  :"jpamb.cases.Strings.sayHello3!(s'bad night')V" (control
-    :coverage (
-      :"jpamb.cases.Strings.sayHello3:(Ljava/lang/String;)V" (coverage
-        :reachable (0 1 2 3 4 5 10 11 12 13 14 15 20)
-      )
-    )
-    :results (ok)
-  )
-  :"jpamb.cases.Strings.sayHello3!(s'good morning')V" (control
-    :coverage (
-      :"jpamb.cases.Strings.sayHello3:(Ljava/lang/String;)V" (coverage
-        :reachable (0 1 2 3 4 5 6)
-      )
-    )
-    :results ("assertion error")
-  )
   :"jpamb.cases.Strings.sayHello:(Ljava/lang/String;)V" (control
     :coverage (
       :"jpamb.cases.Strings.sayHello:(Ljava/lang/String;)V" (coverage
@@ -3466,294 +2889,6 @@
     :coverage (
       :"jpamb.cases.advanced.CWE470.strict_safe_dispatcher:(Ljava/lang/String;)V" (coverage
         :reachable (0 1 2 3 4)
-      )
-    )
-    :results (ok)
-  )
-  :"jpamb.cases.advanced.CWE470.unsafe_dispatcher:(Ljava/lang/String;)V" (control
-    :coverage (
-      :"jpamb.cases.advanced.CWE470.unsafe_dispatcher:(Ljava/lang/String;)V" (coverage
-        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 15)
-      )
-      :"jpamb.cases.advanced.CWE470$SafeCommand.<init>:()V" (coverage
-        :reachable -
-      )
-      :"jpamb.cases.advanced.CWE470$SafeCommand.doAction:()V" (coverage
-        :reachable -
-      )
-      :"jpamb.cases.advanced.CWE470.canary:()V" (coverage
-        :reachable (0)
-      )
-      :"jpamb.cases.advanced.CWE470$__CANARY__Command.<init>:()V" (coverage
-        :reachable (0 1 2)
-      )
-    )
-    :results ("assertion error" ok)
-  )
-  :"jpamb.cases.advanced.CWE470.unsafe_dispatcher!(s'Safe')V" (control
-    :coverage (
-      :"jpamb.cases.advanced.CWE470.unsafe_dispatcher:(Ljava/lang/String;)V" (coverage
-        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 15)
-      )
-      :"jpamb.cases.advanced.CWE470$SafeCommand.<init>:()V" (coverage
-        :reachable (0 1 2)
-      )
-      :"jpamb.cases.advanced.CWE470$SafeCommand.doAction:()V" (coverage
-        :reachable (0)
-      )
-    )
-    :results (ok)
-  )
-  :"jpamb.cases.advanced.CWE470.unsafe_dispatcher!(s'__CANARY__')V" (control
-    :coverage (
-      :"jpamb.cases.advanced.CWE470.canary:()V" (coverage
-        :reachable (0)
-      )
-      :"jpamb.cases.advanced.CWE470.unsafe_dispatcher:(Ljava/lang/String;)V" (coverage
-        :reachable (0 1 2 3 4 5 6 7)
-      )
-      :"jpamb.cases.advanced.CWE470$__CANARY__Command.<init>:()V" (coverage
-        :reachable (0 1 2)
-      )
-    )
-    :results ("assertion error")
-  )
-  :"jpamb.cases.advanced.CWE470.weak_dispatcher:(Ljava/lang/String;)V" (control
-    :coverage (
-      :"jpamb.cases.advanced.CWE470.weak_dispatcher:(Ljava/lang/String;)V" (coverage
-        :reachable (0 1 2 3 5 6 7 8 9 10 11 12 13 14 15 16 17 20)
-      )
-      :"jpamb.cases.advanced.CWE470$SafeCommand.<init>:()V" (coverage
-        :reachable -
-      )
-      :"jpamb.cases.advanced.CWE470$SafeCommand.doAction:()V" (coverage
-        :reachable -
-      )
-      :"jpamb.cases.advanced.CWE470.canary:()V" (coverage
-        :reachable (0)
-      )
-      :"jpamb.cases.advanced.CWE470$SafeWrapperCommand.<init>:()V" (coverage
-        :reachable (0 1)
-      )
-      :"jpamb.cases.advanced.CWE470$__CANARY__Command.<init>:()V" (coverage
-        :reachable (0 1 2)
-      )
-    )
-    :results ("assertion error" ok)
-  )
-  :"jpamb.cases.advanced.CWE470.weak_dispatcher!(s'Safe')V" (control
-    :coverage (
-      :"jpamb.cases.advanced.CWE470.weak_dispatcher:(Ljava/lang/String;)V" (coverage
-        :reachable (0 1 2 3 5 6 7 8 9 10 11 12 13 14 15 16 17 20)
-      )
-      :"jpamb.cases.advanced.CWE470$SafeCommand.<init>:()V" (coverage
-        :reachable (0 1 2)
-      )
-      :"jpamb.cases.advanced.CWE470$SafeCommand.doAction:()V" (coverage
-        :reachable (0)
-      )
-    )
-    :results (ok)
-  )
-  :"jpamb.cases.advanced.CWE470.weak_dispatcher!(s'SafeWrapper')V" (control
-    :coverage (
-      :"jpamb.cases.advanced.CWE470.canary:()V" (coverage
-        :reachable (0)
-      )
-      :"jpamb.cases.advanced.CWE470.weak_dispatcher:(Ljava/lang/String;)V" (coverage
-        :reachable (0 1 2 3 5 6 7 8 9 10 11 12)
-      )
-      :"jpamb.cases.advanced.CWE470$SafeWrapperCommand.<init>:()V" (coverage
-        :reachable (0 1)
-      )
-      :"jpamb.cases.advanced.CWE470$__CANARY__Command.<init>:()V" (coverage
-        :reachable (0 1 2)
-      )
-    )
-    :results ("assertion error")
-  )
-  :"jpamb.cases.advanced.CWE502.blacklist_deserialization:(Ljava/lang/String;)V" (control
-    :coverage (
-      :"jpamb.cases.advanced.CWE502.blacklist_deserialization:(Ljava/lang/String;)V" (coverage
-        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36)
-      )
-      :"jpamb.cases.advanced.CWE502.simulateReadObject:(Ljava/lang/String;)Ljava/lang/Object;" (coverage
-        :reachable -
-      )
-      :"jpamb.cases.advanced.CWE502.simulateResolveClassName:(Ljava/lang/String;)Ljava/lang/String;" (coverage
-        :reachable (0 1 2 3 4 5 6 7 8 14 15 16 17 18 19 25 26 27 28 29 30 31 32 33 39 40)
-      )
-    )
-    :results ("assertion error" ok)
-  )
-  :"jpamb.cases.advanced.CWE502.blacklist_deserialization!(s'SER|DummyButton|')V" (control
-    :coverage (
-      :"jpamb.cases.advanced.CWE502.blacklist_deserialization:(Ljava/lang/String;)V" (coverage
-        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 33 34 35 36)
-      )
-      :"jpamb.cases.advanced.CWE502.simulateReadObject:(Ljava/lang/String;)Ljava/lang/Object;" (coverage
-        :reachable (0 1)
-      )
-      :"jpamb.cases.advanced.CWE502.simulateResolveClassName:(Ljava/lang/String;)Ljava/lang/String;" (coverage
-        :reachable (0 1 2 3 4 5 6 7 8 14 15 16 17 18 19 25 26 27 28 29 30 31 32 33 39 40)
-      )
-    )
-    :results (ok)
-  )
-  :"jpamb.cases.advanced.CWE502.blacklist_deserialization!(s'SER|UpdatedLibrary|')V" (control
-    :coverage (
-      :"jpamb.cases.advanced.CWE502.blacklist_deserialization:(Ljava/lang/String;)V" (coverage
-        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 33 34 35 36)
-      )
-      :"jpamb.cases.advanced.CWE502.simulateReadObject:(Ljava/lang/String;)Ljava/lang/Object;" (coverage
-        :reachable (0 1)
-      )
-      :"jpamb.cases.advanced.CWE502.simulateResolveClassName:(Ljava/lang/String;)Ljava/lang/String;" (coverage
-        :reachable (0 1 2 3 4 5 6 7 8 14 15 16 17 18 19 25 26 27 28 29 30 31 32 33 39 40)
-      )
-    )
-    :results ("assertion error")
-  )
-  :"jpamb.cases.advanced.CWE502.blacklist_deserialization!(s'SER|__CANARY__Command|')V" (control
-    :coverage (
-      :"jpamb.cases.advanced.CWE502.blacklist_deserialization:(Ljava/lang/String;)V" (coverage
-        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32)
-      )
-      :"jpamb.cases.advanced.CWE502.simulateResolveClassName:(Ljava/lang/String;)Ljava/lang/String;" (coverage
-        :reachable (0 1 2 3 4 5 6 7 8 14 15 16 17 18 19 25 26 27 28 29 30 31 32 33 39 40)
-      )
-    )
-    :results (ok)
-  )
-  :"jpamb.cases.advanced.CWE502.insecure_deserialization:(Ljava/lang/String;)V" (control
-    :coverage (
-      :"jpamb.cases.advanced.CWE502.insecure_deserialization:(Ljava/lang/String;)V" (coverage
-        :reachable (0 1 2 3 4 5 6 7 8 9)
-      )
-      :"jpamb.cases.advanced.CWE502.simulateReadObject:(Ljava/lang/String;)Ljava/lang/Object;" (coverage
-        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 24 25 26 27 28 29 30 31 32 33 34 40 41 42 43 44 45 46 47 48 49 50 56 57 58)
-      )
-      :"jpamb.cases.advanced.CWE502.simulateResolveClassName:(Ljava/lang/String;)Ljava/lang/String;" (coverage
-        :reachable (0 1 2 3 4 5 6 7 8 14 15 16 17 18 19 25 26 27 28 29 30 31 32 33 39 40)
-      )
-      :"jpamb.cases.advanced.CWE502$DummyButton.<init>:()V" (coverage
-        :reachable -
-      )
-      :"jpamb.cases.advanced.CWE502$SafeCommand.<init>:()V" (coverage
-        :reachable -
-      )
-      :"jpamb.cases.advanced.CWE502.canary:()V" (coverage
-        :reachable (0)
-      )
-      :"jpamb.cases.advanced.CWE502$__CANARY__Command.<init>:()V" (coverage
-        :reachable (0 1 2)
-      )
-    )
-    :results ("assertion error" ok)
-  )
-  :"jpamb.cases.advanced.CWE502.insecure_deserialization!(s'SER|DummyButton|')V" (control
-    :coverage (
-      :"jpamb.cases.advanced.CWE502.insecure_deserialization:(Ljava/lang/String;)V" (coverage
-        :reachable (0 1 2 3 4 5 6 9)
-      )
-      :"jpamb.cases.advanced.CWE502.simulateReadObject:(Ljava/lang/String;)Ljava/lang/Object;" (coverage
-        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 24 25 26 27)
-      )
-      :"jpamb.cases.advanced.CWE502.simulateResolveClassName:(Ljava/lang/String;)Ljava/lang/String;" (coverage
-        :reachable (0 1 2 3 4 5 6 7 8 14 15 16 17 18 19 25 26 27 28 29 30 31 32 33 39 40)
-      )
-      :"jpamb.cases.advanced.CWE502$DummyButton.<init>:()V" (coverage
-        :reachable (0 1 2)
-      )
-    )
-    :results (ok)
-  )
-  :"jpamb.cases.advanced.CWE502.insecure_deserialization!(s'SER|SafeCommand|')V" (control
-    :coverage (
-      :"jpamb.cases.advanced.CWE502.insecure_deserialization:(Ljava/lang/String;)V" (coverage
-        :reachable (0 1 2 3 4 7 8)
-      )
-      :"jpamb.cases.advanced.CWE502.simulateReadObject:(Ljava/lang/String;)Ljava/lang/Object;" (coverage
-        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 28 29 30 31 32 33 34 40 41 42 43)
-      )
-      :"jpamb.cases.advanced.CWE502.simulateResolveClassName:(Ljava/lang/String;)Ljava/lang/String;" (coverage
-        :reachable (0 1 2 3 4 5 6 7 8 14 15 16 17 18 19 25 26 27 28 29 30 31 32 33 39 40)
-      )
-      :"jpamb.cases.advanced.CWE502$SafeCommand.<init>:()V" (coverage
-        :reachable (0 1 2)
-      )
-    )
-    :results (ok)
-  )
-  :"jpamb.cases.advanced.CWE502.insecure_deserialization!(s'SER|__CANARY__Command|')V" (control
-    :coverage (
-      :"jpamb.cases.advanced.CWE502.canary:()V" (coverage
-        :reachable (0)
-      )
-      :"jpamb.cases.advanced.CWE502.insecure_deserialization:(Ljava/lang/String;)V" (coverage
-        :reachable (0 1)
-      )
-      :"jpamb.cases.advanced.CWE502.simulateReadObject:(Ljava/lang/String;)Ljava/lang/Object;" (coverage
-        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 28 29 30 31 44 45 46 47 48 49 50 56 57 58)
-      )
-      :"jpamb.cases.advanced.CWE502.simulateResolveClassName:(Ljava/lang/String;)Ljava/lang/String;" (coverage
-        :reachable (0 1 2 3 4 5 6 7 8 14 15 16 17 18 19 25 26 27 28 29 30 31 32 33 39 40)
-      )
-      :"jpamb.cases.advanced.CWE502$__CANARY__Command.<init>:()V" (coverage
-        :reachable (0 1 2)
-      )
-    )
-    :results ("assertion error")
-  )
-  :"jpamb.cases.advanced.CWE502.whitelist_deserialization:(Ljava/lang/String;)V" (control
-    :coverage (
-      :"jpamb.cases.advanced.CWE502.simulateReadObject:(Ljava/lang/String;)Ljava/lang/Object;" (coverage
-        :reachable -
-      )
-      :"jpamb.cases.advanced.CWE502.simulateResolveClassName:(Ljava/lang/String;)Ljava/lang/String;" (coverage
-        :reachable (0 1 2 3 4 5 6 7 8 14 15 16 17 18 19 25 26 27 28 29 30 31 32 33 39 40)
-      )
-      :"jpamb.cases.advanced.CWE502.whitelist_deserialization:(Ljava/lang/String;)V" (coverage
-        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38)
-      )
-    )
-    :results ("assertion error" ok)
-  )
-  :"jpamb.cases.advanced.CWE502.whitelist_deserialization!(s'SER|DownGradableLibrary|0')V" (control
-    :coverage (
-      :"jpamb.cases.advanced.CWE502.simulateReadObject:(Ljava/lang/String;)Ljava/lang/Object;" (coverage
-        :reachable (0 1 2 3 4 5 6)
-      )
-      :"jpamb.cases.advanced.CWE502.simulateResolveClassName:(Ljava/lang/String;)Ljava/lang/String;" (coverage
-        :reachable (0 1 2 3 4 5 6 7 8 14 15 16 17 18 19 25 26 27 28 29 30 31 32 33 39 40)
-      )
-      :"jpamb.cases.advanced.CWE502.whitelist_deserialization:(Ljava/lang/String;)V" (coverage
-        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 37 38)
-      )
-    )
-    :results (ok)
-  )
-  :"jpamb.cases.advanced.CWE502.whitelist_deserialization!(s'SER|DownGradableLibrary|1')V" (control
-    :coverage (
-      :"jpamb.cases.advanced.CWE502.simulateReadObject:(Ljava/lang/String;)Ljava/lang/Object;" (coverage
-        :reachable (0 1 2 3 4 5 6)
-      )
-      :"jpamb.cases.advanced.CWE502.simulateResolveClassName:(Ljava/lang/String;)Ljava/lang/String;" (coverage
-        :reachable (0 1 2 3 4 5 6 7 8 14 15 16 17 18 19 25 26 27 28 29 30 31 32 33 39 40)
-      )
-      :"jpamb.cases.advanced.CWE502.whitelist_deserialization:(Ljava/lang/String;)V" (coverage
-        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 37 38)
-      )
-    )
-    :results ("assertion error")
-  )
-  :"jpamb.cases.advanced.CWE502.whitelist_deserialization!(s'SER|__CANARY__Command|')V" (control
-    :coverage (
-      :"jpamb.cases.advanced.CWE502.simulateResolveClassName:(Ljava/lang/String;)Ljava/lang/String;" (coverage
-        :reachable (0 1 2 3 4 5 6 7 8 14 15 16 17 18 19 25 26 27 28 29 30 31 32 33 39 40)
-      )
-      :"jpamb.cases.advanced.CWE502.whitelist_deserialization:(Ljava/lang/String;)V" (coverage
-        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 32 33 34 35 36)
       )
     )
     :results (ok)
