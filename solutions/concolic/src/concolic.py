@@ -281,7 +281,6 @@ def _run_concolic_path(
 
     domain_constraints = input_constraints(input_types, symbolic_inputs)
 
-    path_constraints: list[z3.BoolRef] = []
     branch_decisions: list[z3.BoolRef] = []
     steps = 0
 
