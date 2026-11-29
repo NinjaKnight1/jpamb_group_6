@@ -1,0 +1,829 @@
+ uv run jpamb analyse --report concolic-report2000steps30path.sexp concolic-analysis
+┌ Getting info about analysis
+│ [+] Ran concolic-analysis info
+└ Getting info about analysis
+[+] Iteration 1/3, Experiment 1/123 jpamb.cases.AnalysisComparison.coupledEquations:(II)V
+[+] Iteration 1/3, Experiment 2/123 jpamb.cases.AnalysisComparison.independentBranches:(ZZZZZZZZ)V
+[+] Iteration 1/3, Experiment 3/123 jpamb.cases.AnalysisComparison.loopProgress:(I)V
+[+] Iteration 1/3, Experiment 4/123 jpamb.cases.AnalysisComparison.scaledDivisor:(I)I
+[+] Iteration 1/3, Experiment 5/123 jpamb.cases.Arrays.arrayContent:()V
+[+] Iteration 1/3, Experiment 6/123 jpamb.cases.Arrays.arrayContentAboveMinus13:()V
+[+] Iteration 1/3, Experiment 7/123 jpamb.cases.Arrays.arrayFillUntilEqual:()V
+[+] Iteration 1/3, Experiment 8/123 jpamb.cases.Arrays.arrayInBounds:()V
+[+] Iteration 1/3, Experiment 9/123 jpamb.cases.Arrays.arrayIndexValue:(I)V
+[+] Iteration 1/3, Experiment 10/123 jpamb.cases.Arrays.arrayIsNull:()V
+[+] Iteration 1/3, Experiment 11/123 jpamb.cases.Arrays.arrayIsNullLength:()V
+[+] Iteration 1/3, Experiment 12/123 jpamb.cases.Arrays.arrayLength:()V
+[+] Iteration 1/3, Experiment 13/123 jpamb.cases.Arrays.arrayLoop:(I)V
+[+] Iteration 1/3, Experiment 14/123 jpamb.cases.Arrays.arrayNotEmpty:([I)V
+[+] Iteration 1/3, Experiment 15/123 jpamb.cases.Arrays.arrayOutOfBounds:()V
+[+] Iteration 1/3, Experiment 16/123 jpamb.cases.Arrays.arraySometimesNull:(I)V
+[+] Iteration 1/3, Experiment 17/123 jpamb.cases.Arrays.arraySpellsHello:([C)V
+[+] Iteration 1/3, Experiment 18/123 jpamb.cases.Arrays.arraySumIsLarge:([I)V
+[+] Iteration 1/3, Experiment 19/123 jpamb.cases.Arrays.arraySumIsLargeInt:(I)V
+[+] Iteration 1/3, Experiment 20/123 jpamb.cases.Arrays.binarySearch:(I)V
+[+] Iteration 1/3, Experiment 21/123 jpamb.cases.Arrays.secretThenDivide:([C)I
+┌ Iteration 1/3, Experiment 22/123 jpamb.cases.Calls.allPrimesArePositive:(I)V
+│ [*] Ran concolic-analysis info, and timed out after 5.0 seconds
+└ Iteration 1/3, Experiment 22/123 jpamb.cases.Calls.allPrimesArePositive:(I)V
+[+] Iteration 1/3, Experiment 23/123 jpamb.cases.Calls.callsAssertFalse:()V
+┌ Iteration 1/3, Experiment 24/123 jpamb.cases.Calls.callsAssertFib:(I)V
+│ [*] Ran concolic-analysis info, and timed out after 5.0 seconds
+└ Iteration 1/3, Experiment 24/123 jpamb.cases.Calls.callsAssertFib:(I)V
+[+] Iteration 1/3, Experiment 25/123 jpamb.cases.Calls.callsAssertIf:(Z)V
+[+] Iteration 1/3, Experiment 26/123 jpamb.cases.Calls.callsAssertIfWithTrue:()V
+[+] Iteration 1/3, Experiment 27/123 jpamb.cases.Calls.callsAssertTrue:()V
+┌ Iteration 1/3, Experiment 28/123 jpamb.cases.Calls.callsBowtie:(II)I
+│ [*] Ran concolic-analysis info, and timed out after 5.0 seconds
+└ Iteration 1/3, Experiment 28/123 jpamb.cases.Calls.callsBowtie:(II)I
+┌ Iteration 1/3, Experiment 29/123 jpamb.cases.Calls.callsCallChain:(II)I
+│ [*] Ran concolic-analysis info, and timed out after 5.0 seconds
+└ Iteration 1/3, Experiment 29/123 jpamb.cases.Calls.callsCallChain:(II)I
+┌ Iteration 1/3, Experiment 30/123 jpamb.cases.Calls.callsCallCycle:(II)I
+│ [*] Ran concolic-analysis info, and timed out after 5.0 seconds
+└ Iteration 1/3, Experiment 30/123 jpamb.cases.Calls.callsCallCycle:(II)I
+┌ Iteration 1/3, Experiment 31/123 jpamb.cases.Calls.callsCallCycleFork:(II)I
+│ [*] Ran concolic-analysis info, and timed out after 5.0 seconds
+└ Iteration 1/3, Experiment 31/123 jpamb.cases.Calls.callsCallCycleFork:(II)I
+┌ Iteration 1/3, Experiment 32/123 jpamb.cases.Calls.callsCallCycleLoop:(II)I
+│ [*] Ran concolic-analysis info, and timed out after 5.0 seconds
+└ Iteration 1/3, Experiment 32/123 jpamb.cases.Calls.callsCallCycleLoop:(II)I
+┌ Iteration 1/3, Experiment 33/123 jpamb.cases.Calls.callsCallCycleNext:(II)I
+│ [*] Ran concolic-analysis info, and timed out after 5.0 seconds
+└ Iteration 1/3, Experiment 33/123 jpamb.cases.Calls.callsCallCycleNext:(II)I
+[+] Iteration 1/3, Experiment 34/123 jpamb.cases.Calls.callsDiamond:(I)I
+┌ Iteration 1/3, Experiment 35/123 jpamb.cases.Calls.callsDumbbell:(II)I
+│ [*] Ran concolic-analysis info, and timed out after 5.0 seconds
+└ Iteration 1/3, Experiment 35/123 jpamb.cases.Calls.callsDumbbell:(II)I
+┌ Iteration 1/3, Experiment 36/123 jpamb.cases.Calls.callsTadpole:(II)I
+│ [*] Ran concolic-analysis info, and timed out after 5.0 seconds
+└ Iteration 1/3, Experiment 36/123 jpamb.cases.Calls.callsTadpole:(II)I
+┌ Iteration 1/3, Experiment 37/123 jpamb.cases.Calls.callsWheel:(II)I
+│ [*] Ran concolic-analysis info, and timed out after 5.0 seconds
+└ Iteration 1/3, Experiment 37/123 jpamb.cases.Calls.callsWheel:(II)I
+[+] Iteration 1/3, Experiment 38/123 jpamb.cases.Calls.divideViaHelper:(I)I
+[+] Iteration 1/3, Experiment 39/123 jpamb.cases.Calls.divisionThroughHelper:(II)I
+[+] Iteration 1/3, Experiment 40/123 jpamb.cases.Dependent.badNormalizedDistance:(II)I
+[+] Iteration 1/3, Experiment 41/123 jpamb.cases.Dependent.combinedGuidance:(III)V
+[+] Iteration 1/3, Experiment 42/123 jpamb.cases.Dependent.compareEquality:(II)V
+[+] Iteration 1/3, Experiment 43/123 jpamb.cases.Dependent.divisionLoop:(I)V
+[+] Iteration 1/3, Experiment 44/123 jpamb.cases.Dependent.doubleIsAlwaysEven:(I)V
+[+] Iteration 1/3, Experiment 45/123 jpamb.cases.Dependent.normalizedDistance:(II)I
+[+] Iteration 1/3, Experiment 46/123 jpamb.cases.Dependent.safeDivByN:(I)I
+[+] Iteration 1/3, Experiment 47/123 jpamb.cases.Extended.safeDifferenceChain:(III)I
+[+] Iteration 1/3, Experiment 48/123 jpamb.cases.Extended.safeLoopAccumulation:(III)I
+[+] Iteration 1/3, Experiment 49/123 jpamb.cases.Extended.safeNestedLoopDivision:(III)I
+[+] Iteration 1/3, Experiment 50/123 jpamb.cases.Extended.safeSelectedDivisor:(ZIII)I
+[+] Iteration 1/3, Experiment 51/123 jpamb.cases.Extended.unsafeComputedRemainder:(IIIII)I
+[+] Iteration 1/3, Experiment 52/123 jpamb.cases.Extended.unsafeLoopOffsetDivisor:(IIII)I
+[+] Iteration 1/3, Experiment 53/123 jpamb.cases.Extended.unsafeModeDerivedDivisor:(IIII)I
+[+] Iteration 1/3, Experiment 54/123 jpamb.cases.Extended.unsafeNestedAffineDivisor:(IIIII)I
+[+] Iteration 1/3, Experiment 55/123 jpamb.cases.Extended.unsafeNestedLoopDivisor:(IIIII)I
+[+] Iteration 1/3, Experiment 56/123 jpamb.cases.FuzzingChallenges.arrayChecksum:([C)V
+[+] Iteration 1/3, Experiment 57/123 jpamb.cases.FuzzingChallenges.checksumArrayIndex:([C)I
+[+] Iteration 1/3, Experiment 58/123 jpamb.cases.FuzzingChallenges.gatedArithmetic:(IIII)I
+[+] Iteration 1/3, Experiment 59/123 jpamb.cases.FuzzingChallenges.gatedArrayIndex:(III)I
+[+] Iteration 1/3, Experiment 60/123 jpamb.cases.Loops.decrementLoop:(I)V
+[+] Iteration 1/3, Experiment 61/123 jpamb.cases.Loops.doWhileDivision:(II)I
+[+] Iteration 1/3, Experiment 62/123 jpamb.cases.Loops.forLoopDivision:(II)I
+[+] Iteration 1/3, Experiment 63/123 jpamb.cases.Loops.forever:()V
+[+] Iteration 1/3, Experiment 64/123 jpamb.cases.Loops.loopRemainder:(II)I
+[+] Iteration 1/3, Experiment 65/123 jpamb.cases.Loops.multiplicationLoop:(I)V
+[+] Iteration 1/3, Experiment 66/123 jpamb.cases.Loops.nestedLoop:(I)V
+[+] Iteration 1/3, Experiment 67/123 jpamb.cases.Loops.neverAsserts:()V
+[+] Iteration 1/3, Experiment 68/123 jpamb.cases.Loops.neverDivides:()I
+[+] Iteration 1/3, Experiment 69/123 jpamb.cases.Loops.safeNestedBranchDivision:(III)I
+[+] Iteration 1/3, Experiment 70/123 jpamb.cases.Loops.terminates:()V
+[+] Iteration 1/3, Experiment 71/123 jpamb.cases.Loops.whileLoopDivision:(II)I
+[+] Iteration 1/3, Experiment 72/123 jpamb.cases.MagicConstants.computedIndex:(I)I
+[+] Iteration 1/3, Experiment 73/123 jpamb.cases.MagicConstants.derivedNull:(I)I
+[+] Iteration 1/3, Experiment 74/123 jpamb.cases.MagicConstants.loopAndEquality:(I)V
+[+] Iteration 1/3, Experiment 75/123 jpamb.cases.MagicConstants.loopDoubling:(I)V
+[+] Iteration 1/3, Experiment 76/123 jpamb.cases.MagicConstants.loopDoublingSafe:(I)V
+[+] Iteration 1/3, Experiment 77/123 jpamb.cases.MagicConstants.narrowEquality:(I)V
+[+] Iteration 1/3, Experiment 78/123 jpamb.cases.MagicConstants.rangeCondition:(I)V
+[+] Iteration 1/3, Experiment 79/123 jpamb.cases.MagicConstants.squareThreshold:(I)V
+[+] Iteration 1/3, Experiment 80/123 jpamb.cases.MagicConstants.squaredDivisor:(I)I
+[+] Iteration 1/3, Experiment 81/123 jpamb.cases.MagicConstants.sumReachesTarget:(I)V
+[+] Iteration 1/3, Experiment 82/123 jpamb.cases.MagicConstants.tableLookup:(I)I
+[+] Iteration 1/3, Experiment 83/123 jpamb.cases.MagicConstants.tableLookupSafe:(I)I
+[+] Iteration 1/3, Experiment 84/123 jpamb.cases.MagicConstants.twoParams:(II)I
+[+] Iteration 1/3, Experiment 85/123 jpamb.cases.MagicConstants.twoParamsSafe:(II)I
+[+] Iteration 1/3, Experiment 86/123 jpamb.cases.MagicConstants.unreachableRange:(I)V
+[+] Iteration 1/3, Experiment 87/123 jpamb.cases.Operators.branchRemainder:(ZI)I
+[+] Iteration 1/3, Experiment 88/123 jpamb.cases.Operators.directRemainder:(II)I
+[+] Iteration 1/3, Experiment 89/123 jpamb.cases.Operators.divisionChain:(IIII)I
+[+] Iteration 1/3, Experiment 90/123 jpamb.cases.Operators.multiplyForDivisor:(II)I
+[+] Iteration 1/3, Experiment 91/123 jpamb.cases.Operators.negatedDivisor:(I)I
+[+] Iteration 1/3, Experiment 92/123 jpamb.cases.Overflow.arrayIndexAfterOverflow:(I)I
+┌ Iteration 1/3, Experiment 93/123 jpamb.cases.Simple.ConstantExtractionCheck:(ILjava/lang/String;)V
+│ [*] Ran concolic-analysis info, and got error:
+│ Traceback (most recent call last):
+│   File "/home/chris/ProgramAnalysis/jpamb_group_6/.venv/bin/concolic-analysis", line 10, in <module>
+│     sys.exit(analyse())
+│              ~~~~~~~^^
+│   File "/home/chris/ProgramAnalysis/jpamb_group_6/solutions/concolic/src/concolic.py", line 385, in analyse
+│     behaviors = concolicAnalyse(bc, methodid, inputs, MAX_STEPS)
+│   File "/home/chris/ProgramAnalysis/jpamb_group_6/solutions/concolic/src/concolic.py", line 350, in concolicAnalyse
+│     execution = _run_concolic_path(
+│         bc, methodid, input_types, concrete_values, max_depth
+│     )
+│   File "/home/chris/ProgramAnalysis/jpamb_group_6/solutions/concolic/src/concolic.py", line 266, in _run_concolic_path
+│     concrete_state, symbolic_state, symbolic_inputs = make_initial_states(
+│                                                       ~~~~~~~~~~~~~~~~~~~^
+│         bc, methodid, input_types, concrete_values
+│         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+│     )
+│     ^
+│   File "/home/chris/ProgramAnalysis/jpamb_group_6/solutions/concolic/src/concolic.py", line 163, in make_initial_states
+│     raise NotImplementedError(
+│         f"Concolic inputs of type {input_type} are not supported yet"
+│     )
+│ NotImplementedError: Concolic inputs of type Ljava/lang/String; are not supported yet
+└ Iteration 1/3, Experiment 93/123 jpamb.cases.Simple.ConstantExtractionCheck:(ILjava/lang/String;)V
+[+] Iteration 1/3, Experiment 94/123 jpamb.cases.Simple.assertBoolean:(Z)V
+[+] Iteration 1/3, Experiment 95/123 jpamb.cases.Simple.assertFalse:()V
+[+] Iteration 1/3, Experiment 96/123 jpamb.cases.Simple.assertInteger:(I)V
+[+] Iteration 1/3, Experiment 97/123 jpamb.cases.Simple.assertPositive:(I)V
+[+] Iteration 1/3, Experiment 98/123 jpamb.cases.Simple.assertTrue:()V
+[+] Iteration 1/3, Experiment 99/123 jpamb.cases.Simple.branchDivision:(ZI)I
+[+] Iteration 1/3, Experiment 100/123 jpamb.cases.Simple.checkBeforeAssert:(I)V
+[+] Iteration 1/3, Experiment 101/123 jpamb.cases.Simple.checkBeforeDivideByN2:(I)I
+[+] Iteration 1/3, Experiment 102/123 jpamb.cases.Simple.checkBeforeDivideByN:(I)I
+[+] Iteration 1/3, Experiment 103/123 jpamb.cases.Simple.directDivision:(II)I
+[+] Iteration 1/3, Experiment 104/123 jpamb.cases.Simple.divideByN:(I)I
+[+] Iteration 1/3, Experiment 105/123 jpamb.cases.Simple.divideByNMinus10054203:(I)I
+[+] Iteration 1/3, Experiment 106/123 jpamb.cases.Simple.divideByZero:()I
+[+] Iteration 1/3, Experiment 107/123 jpamb.cases.Simple.divideZeroByZero:(II)I
+[+] Iteration 1/3, Experiment 108/123 jpamb.cases.Simple.doNothing:()V
+[+] Iteration 1/3, Experiment 109/123 jpamb.cases.Simple.earlyReturn:()I
+[+] Iteration 1/3, Experiment 110/123 jpamb.cases.Simple.guardedDivision:(I)I
+[+] Iteration 1/3, Experiment 111/123 jpamb.cases.Simple.integerRangeBoundary:(I)V
+[+] Iteration 1/3, Experiment 112/123 jpamb.cases.Simple.justAdd:(II)I
+[+] Iteration 1/3, Experiment 113/123 jpamb.cases.Simple.justMulitply:(II)I
+[+] Iteration 1/3, Experiment 114/123 jpamb.cases.Simple.justReturn:()I
+[+] Iteration 1/3, Experiment 115/123 jpamb.cases.Simple.justReturnNothing:()V
+[+] Iteration 1/3, Experiment 116/123 jpamb.cases.Simple.multiError:(Z)I
+[+] Iteration 1/3, Experiment 117/123 jpamb.cases.Simple.nestedBranchDivision:(II)I
+[+] Iteration 1/3, Experiment 118/123 jpamb.cases.Simple.nestedConstantCoverage:(III)V
+[+] Iteration 1/3, Experiment 119/123 jpamb.cases.Simple.selectedDivisor:(ZII)I
+[+] Iteration 1/3, Experiment 120/123 jpamb.cases.Simple.subtractForDivisor:(II)I
+┌ Iteration 1/3, Experiment 121/123 jpamb.cases.Strings.sayHello:(Ljava/lang/String;)V
+│ [*] Ran concolic-analysis info, and got error:
+│ Traceback (most recent call last):
+│   File "/home/chris/ProgramAnalysis/jpamb_group_6/.venv/bin/concolic-analysis", line 10, in <module>
+│     sys.exit(analyse())
+│              ~~~~~~~^^
+│   File "/home/chris/ProgramAnalysis/jpamb_group_6/solutions/concolic/src/concolic.py", line 385, in analyse
+│     behaviors = concolicAnalyse(bc, methodid, inputs, MAX_STEPS)
+│   File "/home/chris/ProgramAnalysis/jpamb_group_6/solutions/concolic/src/concolic.py", line 350, in concolicAnalyse
+│     execution = _run_concolic_path(
+│         bc, methodid, input_types, concrete_values, max_depth
+│     )
+│   File "/home/chris/ProgramAnalysis/jpamb_group_6/solutions/concolic/src/concolic.py", line 266, in _run_concolic_path
+│     concrete_state, symbolic_state, symbolic_inputs = make_initial_states(
+│                                                       ~~~~~~~~~~~~~~~~~~~^
+│         bc, methodid, input_types, concrete_values
+│         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+│     )
+│     ^
+│   File "/home/chris/ProgramAnalysis/jpamb_group_6/solutions/concolic/src/concolic.py", line 163, in make_initial_states
+│     raise NotImplementedError(
+│         f"Concolic inputs of type {input_type} are not supported yet"
+│     )
+│ NotImplementedError: Concolic inputs of type Ljava/lang/String; are not supported yet
+└ Iteration 1/3, Experiment 121/123 jpamb.cases.Strings.sayHello:(Ljava/lang/String;)V
+┌ Iteration 1/3, Experiment 122/123 jpamb.cases.Tricky.collatz:(I)V
+│ [*] Ran concolic-analysis info, and timed out after 5.0 seconds
+└ Iteration 1/3, Experiment 122/123 jpamb.cases.Tricky.collatz:(I)V
+┌ Iteration 1/3, Experiment 123/123 jpamb.cases.advanced.CWE470.strict_safe_dispatcher:(Ljava/lang/String;)V
+│ [*] Ran concolic-analysis info, and got error:
+│ Traceback (most recent call last):
+│   File "/home/chris/ProgramAnalysis/jpamb_group_6/.venv/bin/concolic-analysis", line 10, in <module>
+│     sys.exit(analyse())
+│              ~~~~~~~^^
+│   File "/home/chris/ProgramAnalysis/jpamb_group_6/solutions/concolic/src/concolic.py", line 385, in analyse
+│     behaviors = concolicAnalyse(bc, methodid, inputs, MAX_STEPS)
+│   File "/home/chris/ProgramAnalysis/jpamb_group_6/solutions/concolic/src/concolic.py", line 350, in concolicAnalyse
+│     execution = _run_concolic_path(
+│         bc, methodid, input_types, concrete_values, max_depth
+│     )
+│   File "/home/chris/ProgramAnalysis/jpamb_group_6/solutions/concolic/src/concolic.py", line 266, in _run_concolic_path
+│     concrete_state, symbolic_state, symbolic_inputs = make_initial_states(
+│                                                       ~~~~~~~~~~~~~~~~~~~^
+│         bc, methodid, input_types, concrete_values
+│         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+│     )
+│     ^
+│   File "/home/chris/ProgramAnalysis/jpamb_group_6/solutions/concolic/src/concolic.py", line 163, in make_initial_states
+│     raise NotImplementedError(
+│         f"Concolic inputs of type {input_type} are not supported yet"
+│     )
+│ NotImplementedError: Concolic inputs of type Ljava/lang/String; are not supported yet
+└ Iteration 1/3, Experiment 123/123 jpamb.cases.advanced.CWE470.strict_safe_dispatcher:(Ljava/lang/String;)V
+[+] Iteration 2/3, Experiment 1/123 jpamb.cases.AnalysisComparison.coupledEquations:(II)V
+[+] Iteration 2/3, Experiment 2/123 jpamb.cases.AnalysisComparison.independentBranches:(ZZZZZZZZ)V
+[+] Iteration 2/3, Experiment 3/123 jpamb.cases.AnalysisComparison.loopProgress:(I)V
+[+] Iteration 2/3, Experiment 4/123 jpamb.cases.AnalysisComparison.scaledDivisor:(I)I
+[+] Iteration 2/3, Experiment 5/123 jpamb.cases.Arrays.arrayContent:()V
+[+] Iteration 2/3, Experiment 6/123 jpamb.cases.Arrays.arrayContentAboveMinus13:()V
+[+] Iteration 2/3, Experiment 7/123 jpamb.cases.Arrays.arrayFillUntilEqual:()V
+[+] Iteration 2/3, Experiment 8/123 jpamb.cases.Arrays.arrayInBounds:()V
+[+] Iteration 2/3, Experiment 9/123 jpamb.cases.Arrays.arrayIndexValue:(I)V
+[+] Iteration 2/3, Experiment 10/123 jpamb.cases.Arrays.arrayIsNull:()V
+[+] Iteration 2/3, Experiment 11/123 jpamb.cases.Arrays.arrayIsNullLength:()V
+[+] Iteration 2/3, Experiment 12/123 jpamb.cases.Arrays.arrayLength:()V
+[+] Iteration 2/3, Experiment 13/123 jpamb.cases.Arrays.arrayLoop:(I)V
+[+] Iteration 2/3, Experiment 14/123 jpamb.cases.Arrays.arrayNotEmpty:([I)V
+[+] Iteration 2/3, Experiment 15/123 jpamb.cases.Arrays.arrayOutOfBounds:()V
+[+] Iteration 2/3, Experiment 16/123 jpamb.cases.Arrays.arraySometimesNull:(I)V
+[+] Iteration 2/3, Experiment 17/123 jpamb.cases.Arrays.arraySpellsHello:([C)V
+[+] Iteration 2/3, Experiment 18/123 jpamb.cases.Arrays.arraySumIsLarge:([I)V
+[+] Iteration 2/3, Experiment 19/123 jpamb.cases.Arrays.arraySumIsLargeInt:(I)V
+[+] Iteration 2/3, Experiment 20/123 jpamb.cases.Arrays.binarySearch:(I)V
+[+] Iteration 2/3, Experiment 21/123 jpamb.cases.Arrays.secretThenDivide:([C)I
+┌ Iteration 2/3, Experiment 22/123 jpamb.cases.Calls.allPrimesArePositive:(I)V
+│ [*] Ran concolic-analysis info, and timed out after 5.0 seconds
+└ Iteration 2/3, Experiment 22/123 jpamb.cases.Calls.allPrimesArePositive:(I)V
+[+] Iteration 2/3, Experiment 23/123 jpamb.cases.Calls.callsAssertFalse:()V
+┌ Iteration 2/3, Experiment 24/123 jpamb.cases.Calls.callsAssertFib:(I)V
+│ [*] Ran concolic-analysis info, and timed out after 5.0 seconds
+└ Iteration 2/3, Experiment 24/123 jpamb.cases.Calls.callsAssertFib:(I)V
+[+] Iteration 2/3, Experiment 25/123 jpamb.cases.Calls.callsAssertIf:(Z)V
+[+] Iteration 2/3, Experiment 26/123 jpamb.cases.Calls.callsAssertIfWithTrue:()V
+[+] Iteration 2/3, Experiment 27/123 jpamb.cases.Calls.callsAssertTrue:()V
+┌ Iteration 2/3, Experiment 28/123 jpamb.cases.Calls.callsBowtie:(II)I
+│ [*] Ran concolic-analysis info, and timed out after 5.0 seconds
+└ Iteration 2/3, Experiment 28/123 jpamb.cases.Calls.callsBowtie:(II)I
+┌ Iteration 2/3, Experiment 29/123 jpamb.cases.Calls.callsCallChain:(II)I
+│ [*] Ran concolic-analysis info, and timed out after 5.0 seconds
+└ Iteration 2/3, Experiment 29/123 jpamb.cases.Calls.callsCallChain:(II)I
+┌ Iteration 2/3, Experiment 30/123 jpamb.cases.Calls.callsCallCycle:(II)I
+│ [*] Ran concolic-analysis info, and timed out after 5.0 seconds
+└ Iteration 2/3, Experiment 30/123 jpamb.cases.Calls.callsCallCycle:(II)I
+┌ Iteration 2/3, Experiment 31/123 jpamb.cases.Calls.callsCallCycleFork:(II)I
+│ [*] Ran concolic-analysis info, and timed out after 5.0 seconds
+└ Iteration 2/3, Experiment 31/123 jpamb.cases.Calls.callsCallCycleFork:(II)I
+┌ Iteration 2/3, Experiment 32/123 jpamb.cases.Calls.callsCallCycleLoop:(II)I
+│ [*] Ran concolic-analysis info, and timed out after 5.0 seconds
+└ Iteration 2/3, Experiment 32/123 jpamb.cases.Calls.callsCallCycleLoop:(II)I
+┌ Iteration 2/3, Experiment 33/123 jpamb.cases.Calls.callsCallCycleNext:(II)I
+│ [*] Ran concolic-analysis info, and timed out after 5.0 seconds
+└ Iteration 2/3, Experiment 33/123 jpamb.cases.Calls.callsCallCycleNext:(II)I
+[+] Iteration 2/3, Experiment 34/123 jpamb.cases.Calls.callsDiamond:(I)I
+┌ Iteration 2/3, Experiment 35/123 jpamb.cases.Calls.callsDumbbell:(II)I
+│ [*] Ran concolic-analysis info, and timed out after 5.0 seconds
+└ Iteration 2/3, Experiment 35/123 jpamb.cases.Calls.callsDumbbell:(II)I
+┌ Iteration 2/3, Experiment 36/123 jpamb.cases.Calls.callsTadpole:(II)I
+│ [*] Ran concolic-analysis info, and timed out after 5.0 seconds
+└ Iteration 2/3, Experiment 36/123 jpamb.cases.Calls.callsTadpole:(II)I
+┌ Iteration 2/3, Experiment 37/123 jpamb.cases.Calls.callsWheel:(II)I
+│ [*] Ran concolic-analysis info, and timed out after 5.0 seconds
+└ Iteration 2/3, Experiment 37/123 jpamb.cases.Calls.callsWheel:(II)I
+[+] Iteration 2/3, Experiment 38/123 jpamb.cases.Calls.divideViaHelper:(I)I
+[+] Iteration 2/3, Experiment 39/123 jpamb.cases.Calls.divisionThroughHelper:(II)I
+[+] Iteration 2/3, Experiment 40/123 jpamb.cases.Dependent.badNormalizedDistance:(II)I
+[+] Iteration 2/3, Experiment 41/123 jpamb.cases.Dependent.combinedGuidance:(III)V
+[+] Iteration 2/3, Experiment 42/123 jpamb.cases.Dependent.compareEquality:(II)V
+[+] Iteration 2/3, Experiment 43/123 jpamb.cases.Dependent.divisionLoop:(I)V
+[+] Iteration 2/3, Experiment 44/123 jpamb.cases.Dependent.doubleIsAlwaysEven:(I)V
+[+] Iteration 2/3, Experiment 45/123 jpamb.cases.Dependent.normalizedDistance:(II)I
+[+] Iteration 2/3, Experiment 46/123 jpamb.cases.Dependent.safeDivByN:(I)I
+[+] Iteration 2/3, Experiment 47/123 jpamb.cases.Extended.safeDifferenceChain:(III)I
+[+] Iteration 2/3, Experiment 48/123 jpamb.cases.Extended.safeLoopAccumulation:(III)I
+[+] Iteration 2/3, Experiment 49/123 jpamb.cases.Extended.safeNestedLoopDivision:(III)I
+[+] Iteration 2/3, Experiment 50/123 jpamb.cases.Extended.safeSelectedDivisor:(ZIII)I
+[+] Iteration 2/3, Experiment 51/123 jpamb.cases.Extended.unsafeComputedRemainder:(IIIII)I
+[+] Iteration 2/3, Experiment 52/123 jpamb.cases.Extended.unsafeLoopOffsetDivisor:(IIII)I
+[+] Iteration 2/3, Experiment 53/123 jpamb.cases.Extended.unsafeModeDerivedDivisor:(IIII)I
+[+] Iteration 2/3, Experiment 54/123 jpamb.cases.Extended.unsafeNestedAffineDivisor:(IIIII)I
+[+] Iteration 2/3, Experiment 55/123 jpamb.cases.Extended.unsafeNestedLoopDivisor:(IIIII)I
+[+] Iteration 2/3, Experiment 56/123 jpamb.cases.FuzzingChallenges.arrayChecksum:([C)V
+[+] Iteration 2/3, Experiment 57/123 jpamb.cases.FuzzingChallenges.checksumArrayIndex:([C)I
+[+] Iteration 2/3, Experiment 58/123 jpamb.cases.FuzzingChallenges.gatedArithmetic:(IIII)I
+[+] Iteration 2/3, Experiment 59/123 jpamb.cases.FuzzingChallenges.gatedArrayIndex:(III)I
+[+] Iteration 2/3, Experiment 60/123 jpamb.cases.Loops.decrementLoop:(I)V
+[+] Iteration 2/3, Experiment 61/123 jpamb.cases.Loops.doWhileDivision:(II)I
+[+] Iteration 2/3, Experiment 62/123 jpamb.cases.Loops.forLoopDivision:(II)I
+[+] Iteration 2/3, Experiment 63/123 jpamb.cases.Loops.forever:()V
+[+] Iteration 2/3, Experiment 64/123 jpamb.cases.Loops.loopRemainder:(II)I
+[+] Iteration 2/3, Experiment 65/123 jpamb.cases.Loops.multiplicationLoop:(I)V
+[+] Iteration 2/3, Experiment 66/123 jpamb.cases.Loops.nestedLoop:(I)V
+[+] Iteration 2/3, Experiment 67/123 jpamb.cases.Loops.neverAsserts:()V
+[+] Iteration 2/3, Experiment 68/123 jpamb.cases.Loops.neverDivides:()I
+[+] Iteration 2/3, Experiment 69/123 jpamb.cases.Loops.safeNestedBranchDivision:(III)I
+[+] Iteration 2/3, Experiment 70/123 jpamb.cases.Loops.terminates:()V
+[+] Iteration 2/3, Experiment 71/123 jpamb.cases.Loops.whileLoopDivision:(II)I
+[+] Iteration 2/3, Experiment 72/123 jpamb.cases.MagicConstants.computedIndex:(I)I
+[+] Iteration 2/3, Experiment 73/123 jpamb.cases.MagicConstants.derivedNull:(I)I
+[+] Iteration 2/3, Experiment 74/123 jpamb.cases.MagicConstants.loopAndEquality:(I)V
+[+] Iteration 2/3, Experiment 75/123 jpamb.cases.MagicConstants.loopDoubling:(I)V
+[+] Iteration 2/3, Experiment 76/123 jpamb.cases.MagicConstants.loopDoublingSafe:(I)V
+[+] Iteration 2/3, Experiment 77/123 jpamb.cases.MagicConstants.narrowEquality:(I)V
+[+] Iteration 2/3, Experiment 78/123 jpamb.cases.MagicConstants.rangeCondition:(I)V
+[+] Iteration 2/3, Experiment 79/123 jpamb.cases.MagicConstants.squareThreshold:(I)V
+[+] Iteration 2/3, Experiment 80/123 jpamb.cases.MagicConstants.squaredDivisor:(I)I
+[+] Iteration 2/3, Experiment 81/123 jpamb.cases.MagicConstants.sumReachesTarget:(I)V
+[+] Iteration 2/3, Experiment 82/123 jpamb.cases.MagicConstants.tableLookup:(I)I
+[+] Iteration 2/3, Experiment 83/123 jpamb.cases.MagicConstants.tableLookupSafe:(I)I
+[+] Iteration 2/3, Experiment 84/123 jpamb.cases.MagicConstants.twoParams:(II)I
+[+] Iteration 2/3, Experiment 85/123 jpamb.cases.MagicConstants.twoParamsSafe:(II)I
+[+] Iteration 2/3, Experiment 86/123 jpamb.cases.MagicConstants.unreachableRange:(I)V
+[+] Iteration 2/3, Experiment 87/123 jpamb.cases.Operators.branchRemainder:(ZI)I
+[+] Iteration 2/3, Experiment 88/123 jpamb.cases.Operators.directRemainder:(II)I
+[+] Iteration 2/3, Experiment 89/123 jpamb.cases.Operators.divisionChain:(IIII)I
+[+] Iteration 2/3, Experiment 90/123 jpamb.cases.Operators.multiplyForDivisor:(II)I
+[+] Iteration 2/3, Experiment 91/123 jpamb.cases.Operators.negatedDivisor:(I)I
+[+] Iteration 2/3, Experiment 92/123 jpamb.cases.Overflow.arrayIndexAfterOverflow:(I)I
+┌ Iteration 2/3, Experiment 93/123 jpamb.cases.Simple.ConstantExtractionCheck:(ILjava/lang/String;)V
+│ [*] Ran concolic-analysis info, and got error:
+│ Traceback (most recent call last):
+│   File "/home/chris/ProgramAnalysis/jpamb_group_6/.venv/bin/concolic-analysis", line 10, in <module>
+│     sys.exit(analyse())
+│              ~~~~~~~^^
+│   File "/home/chris/ProgramAnalysis/jpamb_group_6/solutions/concolic/src/concolic.py", line 385, in analyse
+│     behaviors = concolicAnalyse(bc, methodid, inputs, MAX_STEPS)
+│   File "/home/chris/ProgramAnalysis/jpamb_group_6/solutions/concolic/src/concolic.py", line 350, in concolicAnalyse
+│     execution = _run_concolic_path(
+│         bc, methodid, input_types, concrete_values, max_depth
+│     )
+│   File "/home/chris/ProgramAnalysis/jpamb_group_6/solutions/concolic/src/concolic.py", line 266, in _run_concolic_path
+│     concrete_state, symbolic_state, symbolic_inputs = make_initial_states(
+│                                                       ~~~~~~~~~~~~~~~~~~~^
+│         bc, methodid, input_types, concrete_values
+│         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+│     )
+│     ^
+│   File "/home/chris/ProgramAnalysis/jpamb_group_6/solutions/concolic/src/concolic.py", line 163, in make_initial_states
+│     raise NotImplementedError(
+│         f"Concolic inputs of type {input_type} are not supported yet"
+│     )
+│ NotImplementedError: Concolic inputs of type Ljava/lang/String; are not supported yet
+└ Iteration 2/3, Experiment 93/123 jpamb.cases.Simple.ConstantExtractionCheck:(ILjava/lang/String;)V
+[+] Iteration 2/3, Experiment 94/123 jpamb.cases.Simple.assertBoolean:(Z)V
+[+] Iteration 2/3, Experiment 95/123 jpamb.cases.Simple.assertFalse:()V
+[+] Iteration 2/3, Experiment 96/123 jpamb.cases.Simple.assertInteger:(I)V
+[+] Iteration 2/3, Experiment 97/123 jpamb.cases.Simple.assertPositive:(I)V
+[+] Iteration 2/3, Experiment 98/123 jpamb.cases.Simple.assertTrue:()V
+[+] Iteration 2/3, Experiment 99/123 jpamb.cases.Simple.branchDivision:(ZI)I
+[+] Iteration 2/3, Experiment 100/123 jpamb.cases.Simple.checkBeforeAssert:(I)V
+[+] Iteration 2/3, Experiment 101/123 jpamb.cases.Simple.checkBeforeDivideByN2:(I)I
+[+] Iteration 2/3, Experiment 102/123 jpamb.cases.Simple.checkBeforeDivideByN:(I)I
+[+] Iteration 2/3, Experiment 103/123 jpamb.cases.Simple.directDivision:(II)I
+[+] Iteration 2/3, Experiment 104/123 jpamb.cases.Simple.divideByN:(I)I
+[+] Iteration 2/3, Experiment 105/123 jpamb.cases.Simple.divideByNMinus10054203:(I)I
+[+] Iteration 2/3, Experiment 106/123 jpamb.cases.Simple.divideByZero:()I
+[+] Iteration 2/3, Experiment 107/123 jpamb.cases.Simple.divideZeroByZero:(II)I
+[+] Iteration 2/3, Experiment 108/123 jpamb.cases.Simple.doNothing:()V
+[+] Iteration 2/3, Experiment 109/123 jpamb.cases.Simple.earlyReturn:()I
+[+] Iteration 2/3, Experiment 110/123 jpamb.cases.Simple.guardedDivision:(I)I
+[+] Iteration 2/3, Experiment 111/123 jpamb.cases.Simple.integerRangeBoundary:(I)V
+[+] Iteration 2/3, Experiment 112/123 jpamb.cases.Simple.justAdd:(II)I
+[+] Iteration 2/3, Experiment 113/123 jpamb.cases.Simple.justMulitply:(II)I
+[+] Iteration 2/3, Experiment 114/123 jpamb.cases.Simple.justReturn:()I
+[+] Iteration 2/3, Experiment 115/123 jpamb.cases.Simple.justReturnNothing:()V
+[+] Iteration 2/3, Experiment 116/123 jpamb.cases.Simple.multiError:(Z)I
+[+] Iteration 2/3, Experiment 117/123 jpamb.cases.Simple.nestedBranchDivision:(II)I
+[+] Iteration 2/3, Experiment 118/123 jpamb.cases.Simple.nestedConstantCoverage:(III)V
+[+] Iteration 2/3, Experiment 119/123 jpamb.cases.Simple.selectedDivisor:(ZII)I
+[+] Iteration 2/3, Experiment 120/123 jpamb.cases.Simple.subtractForDivisor:(II)I
+┌ Iteration 2/3, Experiment 121/123 jpamb.cases.Strings.sayHello:(Ljava/lang/String;)V
+│ [*] Ran concolic-analysis info, and got error:
+│ Traceback (most recent call last):
+│   File "/home/chris/ProgramAnalysis/jpamb_group_6/.venv/bin/concolic-analysis", line 10, in <module>
+│     sys.exit(analyse())
+│              ~~~~~~~^^
+│   File "/home/chris/ProgramAnalysis/jpamb_group_6/solutions/concolic/src/concolic.py", line 385, in analyse
+│     behaviors = concolicAnalyse(bc, methodid, inputs, MAX_STEPS)
+│   File "/home/chris/ProgramAnalysis/jpamb_group_6/solutions/concolic/src/concolic.py", line 350, in concolicAnalyse
+│     execution = _run_concolic_path(
+│         bc, methodid, input_types, concrete_values, max_depth
+│     )
+│   File "/home/chris/ProgramAnalysis/jpamb_group_6/solutions/concolic/src/concolic.py", line 266, in _run_concolic_path
+│     concrete_state, symbolic_state, symbolic_inputs = make_initial_states(
+│                                                       ~~~~~~~~~~~~~~~~~~~^
+│         bc, methodid, input_types, concrete_values
+│         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+│     )
+│     ^
+│   File "/home/chris/ProgramAnalysis/jpamb_group_6/solutions/concolic/src/concolic.py", line 163, in make_initial_states
+│     raise NotImplementedError(
+│         f"Concolic inputs of type {input_type} are not supported yet"
+│     )
+│ NotImplementedError: Concolic inputs of type Ljava/lang/String; are not supported yet
+└ Iteration 2/3, Experiment 121/123 jpamb.cases.Strings.sayHello:(Ljava/lang/String;)V
+┌ Iteration 2/3, Experiment 122/123 jpamb.cases.Tricky.collatz:(I)V
+│ [*] Ran concolic-analysis info, and timed out after 5.0 seconds
+└ Iteration 2/3, Experiment 122/123 jpamb.cases.Tricky.collatz:(I)V
+┌ Iteration 2/3, Experiment 123/123 jpamb.cases.advanced.CWE470.strict_safe_dispatcher:(Ljava/lang/String;)V
+│ [*] Ran concolic-analysis info, and got error:
+│ Traceback (most recent call last):
+│   File "/home/chris/ProgramAnalysis/jpamb_group_6/.venv/bin/concolic-analysis", line 10, in <module>
+│     sys.exit(analyse())
+│              ~~~~~~~^^
+│   File "/home/chris/ProgramAnalysis/jpamb_group_6/solutions/concolic/src/concolic.py", line 385, in analyse
+│     behaviors = concolicAnalyse(bc, methodid, inputs, MAX_STEPS)
+│   File "/home/chris/ProgramAnalysis/jpamb_group_6/solutions/concolic/src/concolic.py", line 350, in concolicAnalyse
+│     execution = _run_concolic_path(
+│         bc, methodid, input_types, concrete_values, max_depth
+│     )
+│   File "/home/chris/ProgramAnalysis/jpamb_group_6/solutions/concolic/src/concolic.py", line 266, in _run_concolic_path
+│     concrete_state, symbolic_state, symbolic_inputs = make_initial_states(
+│                                                       ~~~~~~~~~~~~~~~~~~~^
+│         bc, methodid, input_types, concrete_values
+│         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+│     )
+│     ^
+│   File "/home/chris/ProgramAnalysis/jpamb_group_6/solutions/concolic/src/concolic.py", line 163, in make_initial_states
+│     raise NotImplementedError(
+│         f"Concolic inputs of type {input_type} are not supported yet"
+│     )
+│ NotImplementedError: Concolic inputs of type Ljava/lang/String; are not supported yet
+└ Iteration 2/3, Experiment 123/123 jpamb.cases.advanced.CWE470.strict_safe_dispatcher:(Ljava/lang/String;)V
+[+] Iteration 3/3, Experiment 1/123 jpamb.cases.AnalysisComparison.coupledEquations:(II)V
+[+] Iteration 3/3, Experiment 2/123 jpamb.cases.AnalysisComparison.independentBranches:(ZZZZZZZZ)V
+[+] Iteration 3/3, Experiment 3/123 jpamb.cases.AnalysisComparison.loopProgress:(I)V
+[+] Iteration 3/3, Experiment 4/123 jpamb.cases.AnalysisComparison.scaledDivisor:(I)I
+[+] Iteration 3/3, Experiment 5/123 jpamb.cases.Arrays.arrayContent:()V
+[+] Iteration 3/3, Experiment 6/123 jpamb.cases.Arrays.arrayContentAboveMinus13:()V
+[+] Iteration 3/3, Experiment 7/123 jpamb.cases.Arrays.arrayFillUntilEqual:()V
+[+] Iteration 3/3, Experiment 8/123 jpamb.cases.Arrays.arrayInBounds:()V
+[+] Iteration 3/3, Experiment 9/123 jpamb.cases.Arrays.arrayIndexValue:(I)V
+[+] Iteration 3/3, Experiment 10/123 jpamb.cases.Arrays.arrayIsNull:()V
+[+] Iteration 3/3, Experiment 11/123 jpamb.cases.Arrays.arrayIsNullLength:()V
+[+] Iteration 3/3, Experiment 12/123 jpamb.cases.Arrays.arrayLength:()V
+[+] Iteration 3/3, Experiment 13/123 jpamb.cases.Arrays.arrayLoop:(I)V
+[+] Iteration 3/3, Experiment 14/123 jpamb.cases.Arrays.arrayNotEmpty:([I)V
+[+] Iteration 3/3, Experiment 15/123 jpamb.cases.Arrays.arrayOutOfBounds:()V
+[+] Iteration 3/3, Experiment 16/123 jpamb.cases.Arrays.arraySometimesNull:(I)V
+[+] Iteration 3/3, Experiment 17/123 jpamb.cases.Arrays.arraySpellsHello:([C)V
+[+] Iteration 3/3, Experiment 18/123 jpamb.cases.Arrays.arraySumIsLarge:([I)V
+[+] Iteration 3/3, Experiment 19/123 jpamb.cases.Arrays.arraySumIsLargeInt:(I)V
+[+] Iteration 3/3, Experiment 20/123 jpamb.cases.Arrays.binarySearch:(I)V
+[+] Iteration 3/3, Experiment 21/123 jpamb.cases.Arrays.secretThenDivide:([C)I
+┌ Iteration 3/3, Experiment 22/123 jpamb.cases.Calls.allPrimesArePositive:(I)V
+│ [*] Ran concolic-analysis info, and timed out after 5.0 seconds
+└ Iteration 3/3, Experiment 22/123 jpamb.cases.Calls.allPrimesArePositive:(I)V
+[+] Iteration 3/3, Experiment 23/123 jpamb.cases.Calls.callsAssertFalse:()V
+┌ Iteration 3/3, Experiment 24/123 jpamb.cases.Calls.callsAssertFib:(I)V
+│ [*] Ran concolic-analysis info, and timed out after 5.0 seconds
+└ Iteration 3/3, Experiment 24/123 jpamb.cases.Calls.callsAssertFib:(I)V
+[+] Iteration 3/3, Experiment 25/123 jpamb.cases.Calls.callsAssertIf:(Z)V
+[+] Iteration 3/3, Experiment 26/123 jpamb.cases.Calls.callsAssertIfWithTrue:()V
+[+] Iteration 3/3, Experiment 27/123 jpamb.cases.Calls.callsAssertTrue:()V
+┌ Iteration 3/3, Experiment 28/123 jpamb.cases.Calls.callsBowtie:(II)I
+│ [*] Ran concolic-analysis info, and timed out after 5.0 seconds
+└ Iteration 3/3, Experiment 28/123 jpamb.cases.Calls.callsBowtie:(II)I
+┌ Iteration 3/3, Experiment 29/123 jpamb.cases.Calls.callsCallChain:(II)I
+│ [*] Ran concolic-analysis info, and timed out after 5.0 seconds
+└ Iteration 3/3, Experiment 29/123 jpamb.cases.Calls.callsCallChain:(II)I
+┌ Iteration 3/3, Experiment 30/123 jpamb.cases.Calls.callsCallCycle:(II)I
+│ [*] Ran concolic-analysis info, and timed out after 5.0 seconds
+└ Iteration 3/3, Experiment 30/123 jpamb.cases.Calls.callsCallCycle:(II)I
+┌ Iteration 3/3, Experiment 31/123 jpamb.cases.Calls.callsCallCycleFork:(II)I
+│ [*] Ran concolic-analysis info, and timed out after 5.0 seconds
+└ Iteration 3/3, Experiment 31/123 jpamb.cases.Calls.callsCallCycleFork:(II)I
+┌ Iteration 3/3, Experiment 32/123 jpamb.cases.Calls.callsCallCycleLoop:(II)I
+│ [*] Ran concolic-analysis info, and timed out after 5.0 seconds
+└ Iteration 3/3, Experiment 32/123 jpamb.cases.Calls.callsCallCycleLoop:(II)I
+┌ Iteration 3/3, Experiment 33/123 jpamb.cases.Calls.callsCallCycleNext:(II)I
+│ [*] Ran concolic-analysis info, and timed out after 5.0 seconds
+└ Iteration 3/3, Experiment 33/123 jpamb.cases.Calls.callsCallCycleNext:(II)I
+[+] Iteration 3/3, Experiment 34/123 jpamb.cases.Calls.callsDiamond:(I)I
+┌ Iteration 3/3, Experiment 35/123 jpamb.cases.Calls.callsDumbbell:(II)I
+│ [*] Ran concolic-analysis info, and timed out after 5.0 seconds
+└ Iteration 3/3, Experiment 35/123 jpamb.cases.Calls.callsDumbbell:(II)I
+┌ Iteration 3/3, Experiment 36/123 jpamb.cases.Calls.callsTadpole:(II)I
+│ [*] Ran concolic-analysis info, and timed out after 5.0 seconds
+└ Iteration 3/3, Experiment 36/123 jpamb.cases.Calls.callsTadpole:(II)I
+┌ Iteration 3/3, Experiment 37/123 jpamb.cases.Calls.callsWheel:(II)I
+│ [*] Ran concolic-analysis info, and timed out after 5.0 seconds
+└ Iteration 3/3, Experiment 37/123 jpamb.cases.Calls.callsWheel:(II)I
+[+] Iteration 3/3, Experiment 38/123 jpamb.cases.Calls.divideViaHelper:(I)I
+[+] Iteration 3/3, Experiment 39/123 jpamb.cases.Calls.divisionThroughHelper:(II)I
+[+] Iteration 3/3, Experiment 40/123 jpamb.cases.Dependent.badNormalizedDistance:(II)I
+[+] Iteration 3/3, Experiment 41/123 jpamb.cases.Dependent.combinedGuidance:(III)V
+[+] Iteration 3/3, Experiment 42/123 jpamb.cases.Dependent.compareEquality:(II)V
+[+] Iteration 3/3, Experiment 43/123 jpamb.cases.Dependent.divisionLoop:(I)V
+[+] Iteration 3/3, Experiment 44/123 jpamb.cases.Dependent.doubleIsAlwaysEven:(I)V
+[+] Iteration 3/3, Experiment 45/123 jpamb.cases.Dependent.normalizedDistance:(II)I
+[+] Iteration 3/3, Experiment 46/123 jpamb.cases.Dependent.safeDivByN:(I)I
+[+] Iteration 3/3, Experiment 47/123 jpamb.cases.Extended.safeDifferenceChain:(III)I
+[+] Iteration 3/3, Experiment 48/123 jpamb.cases.Extended.safeLoopAccumulation:(III)I
+[+] Iteration 3/3, Experiment 49/123 jpamb.cases.Extended.safeNestedLoopDivision:(III)I
+[+] Iteration 3/3, Experiment 50/123 jpamb.cases.Extended.safeSelectedDivisor:(ZIII)I
+[+] Iteration 3/3, Experiment 51/123 jpamb.cases.Extended.unsafeComputedRemainder:(IIIII)I
+[+] Iteration 3/3, Experiment 52/123 jpamb.cases.Extended.unsafeLoopOffsetDivisor:(IIII)I
+[+] Iteration 3/3, Experiment 53/123 jpamb.cases.Extended.unsafeModeDerivedDivisor:(IIII)I
+[+] Iteration 3/3, Experiment 54/123 jpamb.cases.Extended.unsafeNestedAffineDivisor:(IIIII)I
+[+] Iteration 3/3, Experiment 55/123 jpamb.cases.Extended.unsafeNestedLoopDivisor:(IIIII)I
+[+] Iteration 3/3, Experiment 56/123 jpamb.cases.FuzzingChallenges.arrayChecksum:([C)V
+[+] Iteration 3/3, Experiment 57/123 jpamb.cases.FuzzingChallenges.checksumArrayIndex:([C)I
+[+] Iteration 3/3, Experiment 58/123 jpamb.cases.FuzzingChallenges.gatedArithmetic:(IIII)I
+[+] Iteration 3/3, Experiment 59/123 jpamb.cases.FuzzingChallenges.gatedArrayIndex:(III)I
+[+] Iteration 3/3, Experiment 60/123 jpamb.cases.Loops.decrementLoop:(I)V
+[+] Iteration 3/3, Experiment 61/123 jpamb.cases.Loops.doWhileDivision:(II)I
+[+] Iteration 3/3, Experiment 62/123 jpamb.cases.Loops.forLoopDivision:(II)I
+[+] Iteration 3/3, Experiment 63/123 jpamb.cases.Loops.forever:()V
+[+] Iteration 3/3, Experiment 64/123 jpamb.cases.Loops.loopRemainder:(II)I
+[+] Iteration 3/3, Experiment 65/123 jpamb.cases.Loops.multiplicationLoop:(I)V
+[+] Iteration 3/3, Experiment 66/123 jpamb.cases.Loops.nestedLoop:(I)V
+[+] Iteration 3/3, Experiment 67/123 jpamb.cases.Loops.neverAsserts:()V
+[+] Iteration 3/3, Experiment 68/123 jpamb.cases.Loops.neverDivides:()I
+[+] Iteration 3/3, Experiment 69/123 jpamb.cases.Loops.safeNestedBranchDivision:(III)I
+[+] Iteration 3/3, Experiment 70/123 jpamb.cases.Loops.terminates:()V
+[+] Iteration 3/3, Experiment 71/123 jpamb.cases.Loops.whileLoopDivision:(II)I
+[+] Iteration 3/3, Experiment 72/123 jpamb.cases.MagicConstants.computedIndex:(I)I
+[+] Iteration 3/3, Experiment 73/123 jpamb.cases.MagicConstants.derivedNull:(I)I
+[+] Iteration 3/3, Experiment 74/123 jpamb.cases.MagicConstants.loopAndEquality:(I)V
+[+] Iteration 3/3, Experiment 75/123 jpamb.cases.MagicConstants.loopDoubling:(I)V
+[+] Iteration 3/3, Experiment 76/123 jpamb.cases.MagicConstants.loopDoublingSafe:(I)V
+[+] Iteration 3/3, Experiment 77/123 jpamb.cases.MagicConstants.narrowEquality:(I)V
+[+] Iteration 3/3, Experiment 78/123 jpamb.cases.MagicConstants.rangeCondition:(I)V
+[+] Iteration 3/3, Experiment 79/123 jpamb.cases.MagicConstants.squareThreshold:(I)V
+[+] Iteration 3/3, Experiment 80/123 jpamb.cases.MagicConstants.squaredDivisor:(I)I
+[+] Iteration 3/3, Experiment 81/123 jpamb.cases.MagicConstants.sumReachesTarget:(I)V
+[+] Iteration 3/3, Experiment 82/123 jpamb.cases.MagicConstants.tableLookup:(I)I
+[+] Iteration 3/3, Experiment 83/123 jpamb.cases.MagicConstants.tableLookupSafe:(I)I
+[+] Iteration 3/3, Experiment 84/123 jpamb.cases.MagicConstants.twoParams:(II)I
+[+] Iteration 3/3, Experiment 85/123 jpamb.cases.MagicConstants.twoParamsSafe:(II)I
+[+] Iteration 3/3, Experiment 86/123 jpamb.cases.MagicConstants.unreachableRange:(I)V
+[+] Iteration 3/3, Experiment 87/123 jpamb.cases.Operators.branchRemainder:(ZI)I
+[+] Iteration 3/3, Experiment 88/123 jpamb.cases.Operators.directRemainder:(II)I
+[+] Iteration 3/3, Experiment 89/123 jpamb.cases.Operators.divisionChain:(IIII)I
+[+] Iteration 3/3, Experiment 90/123 jpamb.cases.Operators.multiplyForDivisor:(II)I
+[+] Iteration 3/3, Experiment 91/123 jpamb.cases.Operators.negatedDivisor:(I)I
+[+] Iteration 3/3, Experiment 92/123 jpamb.cases.Overflow.arrayIndexAfterOverflow:(I)I
+┌ Iteration 3/3, Experiment 93/123 jpamb.cases.Simple.ConstantExtractionCheck:(ILjava/lang/String;)V
+│ [*] Ran concolic-analysis info, and got error:
+│ Traceback (most recent call last):
+│   File "/home/chris/ProgramAnalysis/jpamb_group_6/.venv/bin/concolic-analysis", line 10, in <module>
+│     sys.exit(analyse())
+│              ~~~~~~~^^
+│   File "/home/chris/ProgramAnalysis/jpamb_group_6/solutions/concolic/src/concolic.py", line 385, in analyse
+│     behaviors = concolicAnalyse(bc, methodid, inputs, MAX_STEPS)
+│   File "/home/chris/ProgramAnalysis/jpamb_group_6/solutions/concolic/src/concolic.py", line 350, in concolicAnalyse
+│     execution = _run_concolic_path(
+│         bc, methodid, input_types, concrete_values, max_depth
+│     )
+│   File "/home/chris/ProgramAnalysis/jpamb_group_6/solutions/concolic/src/concolic.py", line 266, in _run_concolic_path
+│     concrete_state, symbolic_state, symbolic_inputs = make_initial_states(
+│                                                       ~~~~~~~~~~~~~~~~~~~^
+│         bc, methodid, input_types, concrete_values
+│         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+│     )
+│     ^
+│   File "/home/chris/ProgramAnalysis/jpamb_group_6/solutions/concolic/src/concolic.py", line 163, in make_initial_states
+│     raise NotImplementedError(
+│         f"Concolic inputs of type {input_type} are not supported yet"
+│     )
+│ NotImplementedError: Concolic inputs of type Ljava/lang/String; are not supported yet
+└ Iteration 3/3, Experiment 93/123 jpamb.cases.Simple.ConstantExtractionCheck:(ILjava/lang/String;)V
+[+] Iteration 3/3, Experiment 94/123 jpamb.cases.Simple.assertBoolean:(Z)V
+[+] Iteration 3/3, Experiment 95/123 jpamb.cases.Simple.assertFalse:()V
+[+] Iteration 3/3, Experiment 96/123 jpamb.cases.Simple.assertInteger:(I)V
+[+] Iteration 3/3, Experiment 97/123 jpamb.cases.Simple.assertPositive:(I)V
+[+] Iteration 3/3, Experiment 98/123 jpamb.cases.Simple.assertTrue:()V
+[+] Iteration 3/3, Experiment 99/123 jpamb.cases.Simple.branchDivision:(ZI)I
+[+] Iteration 3/3, Experiment 100/123 jpamb.cases.Simple.checkBeforeAssert:(I)V
+[+] Iteration 3/3, Experiment 101/123 jpamb.cases.Simple.checkBeforeDivideByN2:(I)I
+[+] Iteration 3/3, Experiment 102/123 jpamb.cases.Simple.checkBeforeDivideByN:(I)I
+[+] Iteration 3/3, Experiment 103/123 jpamb.cases.Simple.directDivision:(II)I
+[+] Iteration 3/3, Experiment 104/123 jpamb.cases.Simple.divideByN:(I)I
+[+] Iteration 3/3, Experiment 105/123 jpamb.cases.Simple.divideByNMinus10054203:(I)I
+[+] Iteration 3/3, Experiment 106/123 jpamb.cases.Simple.divideByZero:()I
+[+] Iteration 3/3, Experiment 107/123 jpamb.cases.Simple.divideZeroByZero:(II)I
+[+] Iteration 3/3, Experiment 108/123 jpamb.cases.Simple.doNothing:()V
+[+] Iteration 3/3, Experiment 109/123 jpamb.cases.Simple.earlyReturn:()I
+[+] Iteration 3/3, Experiment 110/123 jpamb.cases.Simple.guardedDivision:(I)I
+[+] Iteration 3/3, Experiment 111/123 jpamb.cases.Simple.integerRangeBoundary:(I)V
+[+] Iteration 3/3, Experiment 112/123 jpamb.cases.Simple.justAdd:(II)I
+[+] Iteration 3/3, Experiment 113/123 jpamb.cases.Simple.justMulitply:(II)I
+[+] Iteration 3/3, Experiment 114/123 jpamb.cases.Simple.justReturn:()I
+[+] Iteration 3/3, Experiment 115/123 jpamb.cases.Simple.justReturnNothing:()V
+[+] Iteration 3/3, Experiment 116/123 jpamb.cases.Simple.multiError:(Z)I
+[+] Iteration 3/3, Experiment 117/123 jpamb.cases.Simple.nestedBranchDivision:(II)I
+[+] Iteration 3/3, Experiment 118/123 jpamb.cases.Simple.nestedConstantCoverage:(III)V
+[+] Iteration 3/3, Experiment 119/123 jpamb.cases.Simple.selectedDivisor:(ZII)I
+[+] Iteration 3/3, Experiment 120/123 jpamb.cases.Simple.subtractForDivisor:(II)I
+┌ Iteration 3/3, Experiment 121/123 jpamb.cases.Strings.sayHello:(Ljava/lang/String;)V
+│ [*] Ran concolic-analysis info, and got error:
+│ Traceback (most recent call last):
+│   File "/home/chris/ProgramAnalysis/jpamb_group_6/.venv/bin/concolic-analysis", line 10, in <module>
+│     sys.exit(analyse())
+│              ~~~~~~~^^
+│   File "/home/chris/ProgramAnalysis/jpamb_group_6/solutions/concolic/src/concolic.py", line 385, in analyse
+│     behaviors = concolicAnalyse(bc, methodid, inputs, MAX_STEPS)
+│   File "/home/chris/ProgramAnalysis/jpamb_group_6/solutions/concolic/src/concolic.py", line 350, in concolicAnalyse
+│     execution = _run_concolic_path(
+│         bc, methodid, input_types, concrete_values, max_depth
+│     )
+│   File "/home/chris/ProgramAnalysis/jpamb_group_6/solutions/concolic/src/concolic.py", line 266, in _run_concolic_path
+│     concrete_state, symbolic_state, symbolic_inputs = make_initial_states(
+│                                                       ~~~~~~~~~~~~~~~~~~~^
+│         bc, methodid, input_types, concrete_values
+│         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+│     )
+│     ^
+│   File "/home/chris/ProgramAnalysis/jpamb_group_6/solutions/concolic/src/concolic.py", line 163, in make_initial_states
+│     raise NotImplementedError(
+│         f"Concolic inputs of type {input_type} are not supported yet"
+│     )
+│ NotImplementedError: Concolic inputs of type Ljava/lang/String; are not supported yet
+└ Iteration 3/3, Experiment 121/123 jpamb.cases.Strings.sayHello:(Ljava/lang/String;)V
+┌ Iteration 3/3, Experiment 122/123 jpamb.cases.Tricky.collatz:(I)V
+│ [*] Ran concolic-analysis info, and timed out after 5.0 seconds
+└ Iteration 3/3, Experiment 122/123 jpamb.cases.Tricky.collatz:(I)V
+┌ Iteration 3/3, Experiment 123/123 jpamb.cases.advanced.CWE470.strict_safe_dispatcher:(Ljava/lang/String;)V
+│ [*] Ran concolic-analysis info, and got error:
+│ Traceback (most recent call last):
+│   File "/home/chris/ProgramAnalysis/jpamb_group_6/.venv/bin/concolic-analysis", line 10, in <module>
+│     sys.exit(analyse())
+│              ~~~~~~~^^
+│   File "/home/chris/ProgramAnalysis/jpamb_group_6/solutions/concolic/src/concolic.py", line 385, in analyse
+│     behaviors = concolicAnalyse(bc, methodid, inputs, MAX_STEPS)
+│   File "/home/chris/ProgramAnalysis/jpamb_group_6/solutions/concolic/src/concolic.py", line 350, in concolicAnalyse
+│     execution = _run_concolic_path(
+│         bc, methodid, input_types, concrete_values, max_depth
+│     )
+│   File "/home/chris/ProgramAnalysis/jpamb_group_6/solutions/concolic/src/concolic.py", line 266, in _run_concolic_path
+│     concrete_state, symbolic_state, symbolic_inputs = make_initial_states(
+│                                                       ~~~~~~~~~~~~~~~~~~~^
+│         bc, methodid, input_types, concrete_values
+│         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+│     )
+│     ^
+│   File "/home/chris/ProgramAnalysis/jpamb_group_6/solutions/concolic/src/concolic.py", line 163, in make_initial_states
+│     raise NotImplementedError(
+│         f"Concolic inputs of type {input_type} are not supported yet"
+│     )
+│ NotImplementedError: Concolic inputs of type Ljava/lang/String; are not supported yet
+└ Iteration 3/3, Experiment 123/123 jpamb.cases.advanced.CWE470.strict_safe_dispatcher:(Ljava/lang/String;)V
+Cmd:           concolic-analysis
+Analysis:
+ Name:         dynamic
+ Version:      1.0
+ Group:        Concolic
+ Tags:         ('dynamic', 'python')
+ System:       Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.43
+Experiments:   123
+Iterations:    3
+Timeout:       5.0
+Method                                  Score  Time (rel)  Time (abs)
+                                                                     
+jpamb.cases.AnalysisComparison                                       
+  coupledEquations:(II)V                 6.00     1.71 Db     0.373 s
+  independentBranches:(ZZZZZZZZ)V      -12.75     2.28 Db     1.310 s
+  loopProgress:(I)V                      5.50     2.54 Db     2.459 s
+  scaledDivisor:(I)I                     5.95     1.70 Db     0.363 s
+                                                                     
+jpamb.cases.Arrays                                                   
+  arrayContent:()V                       6.00     1.55 Db     0.253 s
+  arrayContentAboveMinus13:()V           5.95     1.56 Db     0.258 s
+  arrayFillUntilEqual:()V                5.95     1.56 Db     0.258 s
+  arrayInBounds:()V                      5.95     1.51 Db     0.232 s
+  arrayIndexValue:(I)V                   6.00     1.75 Db     0.392 s
+  arrayIsNull:()V                        5.95     1.51 Db     0.233 s
+  arrayIsNullLength:()V                  5.95     1.52 Db     0.234 s
+  arrayLength:()V                        5.95     1.54 Db     0.246 s
+  arrayLoop:(I)V                         6.00     1.84 Db     0.497 s
+  arrayNotEmpty:([I)V                    6.00     1.53 Db     0.251 s
+  arrayOutOfBounds:()V                   5.95     1.52 Db     0.233 s
+  arraySometimesNull:(I)V                5.95     1.57 Db     0.258 s
+  arraySpellsHello:([C)V                 6.00     1.95 Db     0.634 s
+  arraySumIsLarge:([I)V                  6.00     2.47 Db     2.064 s
+  arraySumIsLargeInt:(I)V                6.00     1.58 Db     0.264 s
+  binarySearch:(I)V                      6.00     2.10 Db     0.903 s
+  secretThenDivide:([C)I                 5.95     1.91 Db     0.555 s
+                                                                     
+jpamb.cases.Calls                                                    
+  callsAssertFalse:()V                   6.00     1.53 Db     0.240 s
+  callsAssertIf:(Z)V                     6.00     1.56 Db     0.254 s
+  callsAssertIfWithTrue:()V              5.95     1.55 Db     0.247 s
+  callsAssertTrue:()V                    5.95     1.51 Db     0.230 s
+  callsDiamond:(I)I                      6.00     1.59 Db     0.275 s
+  divideViaHelper:(I)I                   5.95     1.51 Db     0.235 s
+  divisionThroughHelper:(II)I            5.95     1.56 Db     0.256 s
+                                                                     
+jpamb.cases.Dependent                                                
+  badNormalizedDistance:(II)I            5.95     1.71 Db     0.366 s
+  combinedGuidance:(III)V                6.00     1.66 Db     0.326 s
+  compareEquality:(II)V                  6.00     1.60 Db     0.282 s
+  divisionLoop:(I)V                      6.00     1.92 Db     0.578 s
+  doubleIsAlwaysEven:(I)V                5.95     1.53 Db     0.236 s
+  normalizedDistance:(II)I               5.95     1.73 Db     0.371 s
+  safeDivByN:(I)I                        5.95     1.65 Db     0.302 s
+                                                                     
+jpamb.cases.Extended                                                 
+  safeDifferenceChain:(III)I             5.95     1.59 Db     0.258 s
+  safeLoopAccumulation:(III)I            5.95     1.84 Db     0.465 s
+  safeNestedLoopDivision:(III)I          5.45     2.51 Db     2.307 s
+  safeSelectedDivisor:(ZIII)I            5.95     1.66 Db     0.322 s
+  unsafeComputedRemainder:(IIIII)I       5.95     1.63 Db     0.297 s
+  unsafeLoopOffsetDivisor:(IIII)I        5.95     2.16 Db     1.036 s
+  unsafeModeDerivedDivisor:(IIII)I       5.95     1.63 Db     0.307 s
+  unsafeNestedAffineDivisor:(IIIII)I     5.95     1.64 Db     0.316 s
+  unsafeNestedLoopDivisor:(IIIII)I       5.45     2.26 Db     1.287 s
+                                                                     
+jpamb.cases.FuzzingChallenges                                        
+  arrayChecksum:([C)V                    6.00     1.74 Db     0.387 s
+  checksumArrayIndex:([C)I               5.95     1.72 Db     0.393 s
+  gatedArithmetic:(IIII)I                5.95     1.63 Db     0.311 s
+  gatedArrayIndex:(III)I                 5.95     1.57 Db     0.271 s
+                                                                     
+jpamb.cases.Loops                                                    
+  decrementLoop:(I)V                     6.00     1.59 Db     0.282 s
+  doWhileDivision:(II)I                  5.45     2.40 Db     1.762 s
+  forLoopDivision:(II)I                  5.45     2.44 Db     1.964 s
+  forever:()V                            3.95     1.52 Db     0.230 s
+  loopRemainder:(II)I                    5.45     2.45 Db     1.944 s
+  multiplicationLoop:(I)V                6.00     1.56 Db     0.262 s
+  nestedLoop:(I)V                        6.00     1.60 Db     0.290 s
+  neverAsserts:()V                       3.95     2.66 Db     3.313 s
+  neverDivides:()I                       3.95     2.67 Db     3.350 s
+  safeNestedBranchDivision:(III)I        5.95     1.64 Db     0.309 s
+  terminates:()V                         6.00     1.52 Db     0.237 s
+  whileLoopDivision:(II)I                5.45     2.47 Db     2.043 s
+                                                                     
+jpamb.cases.MagicConstants                                           
+  computedIndex:(I)I                     5.95     1.55 Db     0.250 s
+  derivedNull:(I)I                       5.95     1.54 Db     0.250 s
+  loopAndEquality:(I)V                   6.00     1.56 Db     0.259 s
+  loopDoubling:(I)V                      6.00     1.59 Db     0.268 s
+  loopDoublingSafe:(I)V                  5.95     1.52 Db     0.244 s
+  narrowEquality:(I)V                    6.00     1.59 Db     0.267 s
+  rangeCondition:(I)V                    6.00     1.72 Db     0.363 s
+  squareThreshold:(I)V                   6.00     1.64 Db     0.301 s
+  squaredDivisor:(I)I                    5.95     1.81 Db     0.426 s
+  sumReachesTarget:(I)V                -12.75     2.43 Db     1.821 s
+  tableLookup:(I)I                       5.95     1.62 Db     0.290 s
+  tableLookupSafe:(I)I                   5.95     1.79 Db     0.424 s
+  twoParams:(II)I                        5.95     1.57 Db     0.263 s
+  twoParamsSafe:(II)I                    5.95     1.57 Db     0.254 s
+  unreachableRange:(I)V                  5.95     1.59 Db     0.270 s
+                                                                     
+jpamb.cases.Operators                                                
+  branchRemainder:(ZI)I                  5.95     1.71 Db     0.352 s
+  directRemainder:(II)I                  5.95     1.59 Db     0.268 s
+  divisionChain:(IIII)I                  5.95     1.60 Db     0.279 s
+  multiplyForDivisor:(II)I               5.95     1.53 Db     0.234 s
+  negatedDivisor:(I)I                    5.95     1.56 Db     0.247 s
+                                                                     
+jpamb.cases.Overflow                                                 
+  arrayIndexAfterOverflow:(I)I           5.95     1.62 Db     0.292 s
+                                                                     
+jpamb.cases.Simple                                                   
+  assertBoolean:(Z)V                     6.00     1.54 Db     0.246 s
+  assertFalse:()V                        6.00     1.52 Db     0.228 s
+  assertInteger:(I)V                     6.00     1.66 Db     0.309 s
+  assertPositive:(I)V                    6.00     1.52 Db     0.236 s
+  assertTrue:()V                         5.95     1.47 Db     0.205 s
+  branchDivision:(ZI)I                   5.95     1.72 Db     0.363 s
+  checkBeforeAssert:(I)V                 6.00     1.69 Db     0.350 s
+  checkBeforeDivideByN:(I)I              6.00     1.67 Db     0.330 s
+  checkBeforeDivideByN2:(I)I             5.95     1.68 Db     0.336 s
+  directDivision:(II)I                   5.95     1.56 Db     0.254 s
+  divideByN:(I)I                         5.95     1.64 Db     0.306 s
+  divideByNMinus10054203:(I)I            5.95     1.52 Db     0.226 s
+  divideByZero:()I                       5.95     1.52 Db     0.219 s
+  divideZeroByZero:(II)I                 5.95     1.54 Db     0.239 s
+  doNothing:()V                          5.95     1.47 Db     0.207 s
+  earlyReturn:()I                        5.95     1.49 Db     0.217 s
+  guardedDivision:(I)I                   5.95     1.65 Db     0.312 s
+  integerRangeBoundary:(I)V              6.00     1.64 Db     0.302 s
+  justAdd:(II)I                          5.95     1.51 Db     0.221 s
+  justMulitply:(II)I                     5.95     1.50 Db     0.219 s
+  justReturn:()I                         5.95     1.51 Db     0.226 s
+  justReturnNothing:()V                  5.95     1.49 Db     0.213 s
+  multiError:(Z)I                        6.00     1.52 Db     0.231 s
+  nestedBranchDivision:(II)I             5.95     1.64 Db     0.302 s
+  nestedConstantCoverage:(III)V          6.00     1.63 Db     0.298 s
+  selectedDivisor:(ZII)I                 5.95     1.63 Db     0.287 s
+  subtractForDivisor:(II)I               5.95     1.54 Db     0.230 s
+                                                                     
+Totals                                                               
+                                        Score  Time (rel)  Time (abs)
+  Total                                597.11     1.71 Db    55.144 s
+
+--- Categories ---
+
+The following are the categories you identified, including
+how often they were found versus missed. From this, we
+calculate the optimal wager and the corresponding reward.
+Finally, the score represents the proportion of the total
+score attributed to this category.
+
+Category               Found  Missed  Percentage     Wager  Reward  Score
+no-timeout               0.0    96.0       0.00%      -inf    1.00    nan
+assertion-error-found   35.0     0.0       0.00%      +inf    1.00    nan
+no-divide-by-zero        0.0    75.0       0.00%      -inf    1.00    nan
+no-null-pointer          0.0   104.0       0.00%      -inf    1.00    nan
+ok                      95.0     0.0       0.00%      +inf    1.00    nan
+no-out-of-bounds         0.0   100.0       0.00%      -inf    1.00    nan
+maybe-timesout           3.0     9.0      25.00%      -1.0    0.50   1.50
+no-assertion-error       2.0    71.0       2.74%  -1.7e+01    0.95  32.61
+divide-by-zero-found    33.0     0.0       0.00%      +inf    1.00    nan
+no-ok                    0.0    13.0       0.00%      -inf    1.00    nan
+null-pointer-found       4.0     0.0       0.00%      +inf    1.00    nan
+out-of-bounds-found      8.0     0.0       0.00%      +inf    1.00    nan
+[+] Successfully wrote report to concolic-report2000steps30path.sexp
