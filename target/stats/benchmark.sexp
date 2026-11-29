@@ -1,4 +1,100 @@
 (benchmark
+  :"jpamb.cases.AnalysisComparison.coupledEquations:(II)V" (control
+    :coverage (
+      :"jpamb.cases.AnalysisComparison.coupledEquations:(II)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 13 14 15 16 17 18 19 20 21 22 23 24 25 29)
+      )
+    )
+    :results ("assertion error" ok)
+  )
+  :"jpamb.cases.AnalysisComparison.coupledEquations!(0, 0)V" (control
+    :coverage (
+      :"jpamb.cases.AnalysisComparison.coupledEquations:(II)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 13 14 15 16 17 29)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.AnalysisComparison.coupledEquations!(83, 54)V" (control
+    :coverage (
+      :"jpamb.cases.AnalysisComparison.coupledEquations:(II)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 13 14 15 16 17 18 19 20 21 22 23 24 25)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.AnalysisComparison.independentBranches:(ZZZZZZZZ)V" (control
+    :coverage (
+      :"jpamb.cases.AnalysisComparison.independentBranches:(ZZZZZZZZ)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 17 18 20 21 23 24 26 27 28 29 30 31 35)
+      )
+    )
+    :results ("assertion error" ok)
+  )
+  :"jpamb.cases.AnalysisComparison.independentBranches!(false, false, false, false, false, false, false, false)V" (control
+    :coverage (
+      :"jpamb.cases.AnalysisComparison.independentBranches:(ZZZZZZZZ)V" (coverage
+        :reachable (0 1 2 3 5 6 8 9 11 12 14 15 17 18 20 21 23 24 26 27 28 29 30 35)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.AnalysisComparison.independentBranches!(true, true, true, true, false, false, false, false)V" (control
+    :coverage (
+      :"jpamb.cases.AnalysisComparison.independentBranches:(ZZZZZZZZ)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 17 18 20 21 23 24 26 27 28 29 30 31)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.AnalysisComparison.loopProgress:(I)V" (control
+    :coverage (
+      :"jpamb.cases.AnalysisComparison.loopProgress:(I)V" (coverage
+        :reachable (0 1 2 3 4 6 7 8 9 10 11 12 13 14 15 16 17 22)
+      )
+    )
+    :results ("assertion error" ok)
+  )
+  :"jpamb.cases.AnalysisComparison.loopProgress!(0)V" (control
+    :coverage (
+      :"jpamb.cases.AnalysisComparison.loopProgress:(I)V" (coverage
+        :reachable (0 1 2 3 4 6 7 8 9 10 13 14 15 16 17 22)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.AnalysisComparison.loopProgress!(32)V" (control
+    :coverage (
+      :"jpamb.cases.AnalysisComparison.loopProgress:(I)V" (coverage
+        :reachable (0 1 2 3 4 6 7 8 9 10 11 12)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.AnalysisComparison.scaledDivisor:(I)I" (control
+    :coverage (
+      :"jpamb.cases.AnalysisComparison.scaledDivisor:(I)I" (coverage
+        :reachable (0 1 2 3 4 7 8 9 10 11 12 13 14)
+      )
+    )
+    :results ("divide by zero" ok)
+  )
+  :"jpamb.cases.AnalysisComparison.scaledDivisor!(0)I" (control
+    :coverage (
+      :"jpamb.cases.AnalysisComparison.scaledDivisor:(I)I" (coverage
+        :reachable (0 1 2 3 4 7 8 9 10 11 12 13 14)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.AnalysisComparison.scaledDivisor!(123457)I" (control
+    :coverage (
+      :"jpamb.cases.AnalysisComparison.scaledDivisor:(I)I" (coverage
+        :reachable (0 1 2 3 4 7 8 9 10 11 12 13)
+      )
+    )
+    :results ("divide by zero")
+  )
   :"jpamb.cases.Arrays.arrayContent:()V" (control
     :coverage (
       :"jpamb.cases.Arrays.arrayContent:()V" (coverage
@@ -1296,10 +1392,10 @@
   :"jpamb.cases.Extended.unsafeComputedRemainder:(IIIII)I" (control
     :coverage (
       :"jpamb.cases.Extended.unsafeComputedRemainder:(IIIII)I" (coverage
-        :reachable (0 1 2 3 4 5 6 7 12 13 14 15 16 17 18 19)
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 12 13 14 15 16 17 18 19)
       )
     )
-    :results (ok)
+    :results ("divide by zero" ok)
   )
   :"jpamb.cases.Extended.unsafeComputedRemainder!(0, 3, 4, -11, 20)I" (control
     :coverage (
@@ -1308,6 +1404,14 @@
       )
     )
     :results (ok)
+  )
+  :"jpamb.cases.Extended.unsafeComputedRemainder!(1, 3, 4, -12, 20)I" (control
+    :coverage (
+      :"jpamb.cases.Extended.unsafeComputedRemainder:(IIIII)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10)
+      )
+    )
+    :results ("divide by zero")
   )
   :"jpamb.cases.Extended.unsafeLoopOffsetDivisor:(IIII)I" (control
     :coverage (
@@ -1608,10 +1712,10 @@
   :"jpamb.cases.Loops.loopRemainder:(II)I" (control
     :coverage (
       :"jpamb.cases.Loops.loopRemainder:(II)I" (coverage
-        :reachable (0 1 2 3 4 5 6 13 14)
+        :reachable (0 1 2 3 4 5 6 7 8 9 13 14)
       )
     )
-    :results (ok)
+    :results ("divide by zero" ok)
   )
   :"jpamb.cases.Loops.loopRemainder!(0, 0)I" (control
     :coverage (
@@ -1620,6 +1724,14 @@
       )
     )
     :results (ok)
+  )
+  :"jpamb.cases.Loops.loopRemainder!(0, 1)I" (control
+    :coverage (
+      :"jpamb.cases.Loops.loopRemainder:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9)
+      )
+    )
+    :results ("divide by zero")
   )
   :"jpamb.cases.Loops.multiplicationLoop:(I)V" (control
     :coverage (
@@ -2104,10 +2216,10 @@
   :"jpamb.cases.Operators.branchRemainder:(ZI)I" (control
     :coverage (
       :"jpamb.cases.Operators.branchRemainder:(ZI)I" (coverage
-        :reachable (0 1 6 7)
+        :reachable (0 1 2 3 4 6 7)
       )
     )
-    :results (ok)
+    :results ("divide by zero" ok)
   )
   :"jpamb.cases.Operators.branchRemainder!(false, 0)I" (control
     :coverage (
@@ -2117,13 +2229,29 @@
     )
     :results (ok)
   )
+  :"jpamb.cases.Operators.branchRemainder!(true, 0)I" (control
+    :coverage (
+      :"jpamb.cases.Operators.branchRemainder:(ZI)I" (coverage
+        :reachable (0 1 2 3 4)
+      )
+    )
+    :results ("divide by zero")
+  )
   :"jpamb.cases.Operators.directRemainder:(II)I" (control
     :coverage (
       :"jpamb.cases.Operators.directRemainder:(II)I" (coverage
         :reachable (0 1 2 3)
       )
     )
-    :results (ok)
+    :results ("divide by zero" ok)
+  )
+  :"jpamb.cases.Operators.directRemainder!(2, 0)I" (control
+    :coverage (
+      :"jpamb.cases.Operators.directRemainder:(II)I" (coverage
+        :reachable (0 1 2)
+      )
+    )
+    :results ("divide by zero")
   )
   :"jpamb.cases.Operators.directRemainder!(8, 3)I" (control
     :coverage (
@@ -2208,7 +2336,7 @@
   :"jpamb.cases.Overflow.arrayIndexAfterOverflow:(I)I" (control
     :coverage (
       :"jpamb.cases.Overflow.arrayIndexAfterOverflow:(I)I" (coverage
-        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17)
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15)
       )
     )
     :results (ok "out of bounds")
@@ -2224,7 +2352,7 @@
   :"jpamb.cases.Overflow.arrayIndexAfterOverflow!(2147483647)I" (control
     :coverage (
       :"jpamb.cases.Overflow.arrayIndexAfterOverflow:(I)I" (coverage
-        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 16 17)
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14)
       )
     )
     :results ("out of bounds")

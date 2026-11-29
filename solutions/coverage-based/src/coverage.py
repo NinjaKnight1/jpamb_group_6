@@ -21,7 +21,10 @@ def binary(op, v1: int, v2: int) -> int | str:
         case jvm.BinaryOpr.Mul:
             return v1 * v2
         case jvm.BinaryOpr.Rem:
-            return v1 % v2
+            try:
+                return v1 % v2
+            except ZeroDivisionError:
+                return "divide by zero"
         case a:
             raise NotImplementedError(f"Unhandled binary {op!r}")
 

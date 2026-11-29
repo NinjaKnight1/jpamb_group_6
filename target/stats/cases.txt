@@ -1,3 +1,11 @@
+jpamb.cases.AnalysisComparison.coupledEquations:(II)V        (0, 0) -> ok
+jpamb.cases.AnalysisComparison.coupledEquations:(II)V        (83, 54) -> assertion error
+jpamb.cases.AnalysisComparison.independentBranches:(ZZZZZZZZ)V (false, false, false, false, false, false, false, false) -> ok
+jpamb.cases.AnalysisComparison.independentBranches:(ZZZZZZZZ)V (true, true, true, true, false, false, false, false) -> assertion error
+jpamb.cases.AnalysisComparison.loopProgress:(I)V             (0) -> ok
+jpamb.cases.AnalysisComparison.loopProgress:(I)V             (32) -> assertion error
+jpamb.cases.AnalysisComparison.scaledDivisor:(I)I            (0) -> ok
+jpamb.cases.AnalysisComparison.scaledDivisor:(I)I            (123457) -> divide by zero
 jpamb.cases.Arrays.arrayContent:()V                          () -> assertion error
 jpamb.cases.Arrays.arrayContentAboveMinus13:()V              () -> ok
 jpamb.cases.Arrays.arrayFillUntilEqual:()V                   () -> ok
